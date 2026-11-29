@@ -36,6 +36,8 @@ jobs:
                   if not os.path.exists("done/" + os.path.basename(f))]
           if os.path.exists("PAUSE_UPLOADS"):   # safety stop: nothing uploads while this file exists
               pend = []
+          # per-channel stop: PAUSE_UPLOADS_<channel> (e.g. PAUSE_UPLOADS_valley) holds back only that channel
+          pend = [f for f in pend if not os.path.exists("PAUSE_UPLOADS_" + json.load(open(f))["channel"])]
           print("jobs=" + json.dumps(pend[:12]))
           PY
   make:

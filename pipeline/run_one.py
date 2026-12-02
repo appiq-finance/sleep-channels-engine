@@ -28,7 +28,8 @@ def main():
     qf = sys.argv[1]; job = json.load(open(qf)); name = os.path.splitext(os.path.basename(qf))[0]
     work = os.environ.get("WORK", "/tmp/work"); os.makedirs(work, exist_ok=True)
     audio, video, thumb = f"{work}/{name}.flac", f"{work}/{name}.mp4", f"{work}/{name}.jpg"
-    secs = int(job["hours"] * 3600)
+    short = bool(job.get("short"))          # Shorts: 45 s vertical teaser that opens with the exact sound of its long video
+    secs = int(job["seconds"]) if short else int(job["hours"] * 3600)
     # 0 sign in, confirm the channel, and prove YouTube accepts the title/description (5 s private test, deleted)
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
@@ -71,20 +72,38 @@ def main():
         os.makedirs(os.path.dirname(img), exist_ok=True)
         urllib.request.urlretrieve(job["image_url"], img)
     # 2 sound + 3 Audio Quality Engineer (exit code 1 stops everything here)
-    sh(sys.executable, f"{ROOT}/engine/render_long.py", job["recipe"], secs, job["seed"], audio, job.get("lufs", -17))
-    sh(sys.executable, f"{ROOT}/engine/quality_check_long.py", audio, job.get("lufs", -17), secs, 6 if job["recipe"] in DYNAMIC else 3)
+    if short:   # render 6 min with the long video's recipe and seed, quality-check it, keep a clean middle stretch
+        full = f"{work}/{name}_full.flac"
+        sh(sys.executable, f"{ROOT}/engine/render_long.py", job["recipe"], 360, job["seed"], full, job.get("lufs", -17))
+        sh(sys.executable, f"{ROOT}/engine/quality_check_long.py", full, job.get("lufs", -17), 360, 6 if job["recipe"] in DYNAMIC else 3)
+        sh("ffmpeg", "-y", "-loglevel", "error", "-ss", 90, "-t", secs, "-i", full,
+           "-af", f"afade=t=in:d=1,afade=t=out:st={secs - 2}:d=2", "-c:a", "flac", audio)
+    else:
+        sh(sys.executable, f"{ROOT}/engine/render_long.py", job["recipe"], secs, job["seed"], audio, job.get("lufs", -17))
+        sh(sys.executable, f"{ROOT}/engine/quality_check_long.py", audio, job.get("lufs", -17), secs, 6 if job["recipe"] in DYNAMIC else 3)
     # 4 video (still scene, 1080p) + thumbnail
-    sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "1", "-i", img, "-i", audio,
-       "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p",
-       "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "20", "-g", "10",
-       "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)
+    if short:   # vertical 1080x1920, slow gentle push-in on the scene (no text, no flashing)
+        n = secs * 30
+        sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", img, "-i", audio, "-filter_complex",
+           f"[0:v]scale=-2:2400,crop=1350:2400,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+           f":d={n}:s=1080x1920:fps=30,format=yuv420p[v]", "-map", "[v]", "-map", "1:a",
+           "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
+           "-t", secs, "-movflags", "+faststart", video)
+    else:
+        sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "1", "-i", img, "-i", audio,
+           "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p",
+           "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "20", "-g", "10",
+           "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)
     sh("ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(ROOT, job.get("thumb", job["image"])), "-vf",
        "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "3", thumb)
     # 5 accuracy check: real length of the finished video must match the title's promise
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
                                          "-of", "csv=p=0", video]))
     assert abs(dur - secs) < 5, f"video is {dur}s, expected {secs}s"
-    assert f"{job['hours']:g} Hour" in job["title"], "title length does not match the video"
+    if short:
+        assert secs <= 60 and "#Shorts" in job["description"] and "youtu.be/" in job["description"], "short needs #Shorts and a link"
+    else:
+        assert f"{job['hours']:g} Hour" in job["title"], "title length does not match the video"
     assert len(job["title"]) <= 100
     # 6 upload (checked again: another run may have uploaded it while this one was rendering)
     for attempt in range(4):
@@ -104,6 +123,7 @@ def main():
         if st: print(f"uploaded {int(st.progress() * 100)}%", flush=True)
     vid = resp["id"]; print("VIDEO", vid, status)
     try:
+        if short: raise RuntimeError("Shorts keep YouTube's own frame as the cover")
         yt.thumbnails().set(videoId=vid, media_body=MediaFileUpload(thumb)).execute()
     except Exception as e:
         print("thumbnail not set:", e)

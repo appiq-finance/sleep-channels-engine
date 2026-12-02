@@ -1,10 +1,10 @@
 """Creates the channel playlists in config/playlists.json (if missing) and adds every published long video that matches.
 Shorts are never added. Safe to run again: nothing is duplicated. Result saved to checks/playlists.json."""
-import json, glob, os, re, datetime
+import json, glob, os, re, datetime, time
 from google.oauth2.credentials import Credentials
 from googleapiclient.discovery import build
 
-cfg = json.load(open("config/playlists.json")); out = {"checked_at": datetime.datetime.utcnow().isoformat() + "Z"}
+cfg = json.load(open("config/playlists.json")); out = {"checked_at": datetime.datetime.now(datetime.timezone.utc).isoformat()}
 for ch, lists in cfg.items():
     if not lists: continue
     done = []
@@ -23,12 +23,13 @@ for ch, lists in cfg.items():
         req = yt.playlists().list_next(req, r)
     out[ch] = []
     for pl in lists:
-        pid = have.get(pl["title"])
-        if not pid:
+        pid = have.get(pl["title"]); new = not pid
+        if new:
             pid = yt.playlists().insert(part="snippet,status", body={
                 "snippet": {"title": pl["title"], "description": pl["description"], "defaultLanguage": "en"},
                 "status": {"privacyStatus": "public"}}).execute()["id"]
-        inside, req = [], yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50)
+            time.sleep(20)   # a brand-new playlist takes a moment to become usable
+        inside, req = [], (None if new else yt.playlistItems().list(part="contentDetails", playlistId=pid, maxResults=50))
         while req is not None:
             r = req.execute(); inside += [i["contentDetails"]["videoId"] for i in r.get("items", [])]
             req = yt.playlistItems().list_next(req, r)
@@ -38,7 +39,12 @@ for ch, lists in cfg.items():
             if v in inside: continue
             body = {"snippet": {"playlistId": pid, "resourceId": {"kind": "youtube#video", "videoId": v}}}
             if pl.get("newest_first"): body["snippet"]["position"] = 0
-            yt.playlistItems().insert(part="snippet", body=body).execute(); added.append(v)
+            for k in range(5):
+                try: yt.playlistItems().insert(part="snippet", body=body).execute(); break
+                except Exception as e:
+                    if k == 4 or "404" not in str(e): raise
+                    time.sleep(15)
+            added.append(v)
         out[ch].append({"title": pl["title"], "id": pid, "url": f"https://www.youtube.com/playlist?list={pid}",
                         "videos": len(set(inside) | set(added)), "added_now": added})
 json.dump(out, open("checks/playlists.json", "w"), indent=1); print(json.dumps(out, indent=1))

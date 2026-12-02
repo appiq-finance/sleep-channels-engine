@@ -1,0 +1,17 @@
+{
+ "stormwood": [
+  {"title": "Rain on a Cabin Roof - Sleep Sounds All Night (8 Hours)",
+   "description": "Rain on log, tin and loft roofs, heard from inside a warm cabin. Every session is a different storm. No music, no talking. Press play and let autoplay carry you through the night.\nNew Stormwood Cabin sessions arrive every Monday and Thursday.",
+   "match": ["rain-only", "tin-roof", "brown-rain-loft", "rain-fire"]},
+  {"title": "Crackling Fireplace & Woodstove Sounds for Sleep",
+   "description": "Crackling fireplaces and woodstoves in a cosy cabin, some with rain, snow or sleet outside. Steady, gentle fire with no sudden pops. No music.\nNew Stormwood Cabin sessions arrive every Monday and Thursday.",
+   "match": ["fire-only", "christmas-fire", "rain-fire", "blizzard-fire", "sleet-stove"]},
+  {"title": "Winter Storm Cabin - Blizzard, Sleet & Snow Sounds for Sleep",
+   "description": "Blizzards, sleet and winter wind outside, warmth inside. Cosy cabin winter storm sounds for deep sleep. No music.\nNew Stormwood Cabin sessions arrive every Monday and Thursday.",
+   "match": ["blizzard-fire", "sleet-stove", "christmas-fire"]},
+  {"title": "Stay Asleep All Night - 8 Hour Cabin Storm Sounds",
+   "description": "Every 8-hour Stormwood Cabin session in one place, newest first. Rain, fire, snow and wind with no loops, no music and a slow fade at the end.\nNew sessions arrive every Monday and Thursday.",
+   "match": ["*"], "newest_first": true}
+ ],
+ "valley": []
+}

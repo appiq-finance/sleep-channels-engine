@@ -1,0 +1,28 @@
+name: Build playlists
+on:
+  push:
+    paths: ["checks/playlists-request*", "config/playlists.json", "done/**"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency: { group: playlists, cancel-in-progress: false }
+jobs:
+  playlists:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - run: pip install -q google-api-python-client google-auth
+      - name: Create playlists and add the newest videos
+        env:
+          CID: ${{ secrets.YOUTUBE_CLIENT_ID }}
+          CSEC: ${{ secrets.YOUTUBE_CLIENT_SECRET }}
+          T_stormwood: ${{ secrets.YOUTUBE_REFRESH_TOKEN_STORMWOOD }}
+          T_valley: ${{ secrets.YOUTUBE_REFRESH_TOKEN_VALLEY }}
+        run: python3 tools/playlists.py
+      - name: Save result
+        run: |
+          git config user.name "sleep-channels-bot"; git config user.email "bot@users.noreply.github.com"
+          git add checks/playlists.json; git diff --cached --quiet && exit 0
+          git commit -qm "Playlists updated"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

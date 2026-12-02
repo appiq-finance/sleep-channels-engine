@@ -37,3 +37,6 @@ jobs:
           git add -A queue release; git commit -qm "Daily release"
           for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
           gh workflow run publish.yml --ref main
+      - name: Add yesterday's uploads to the playlists
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: gh workflow run playlists.yml --ref main

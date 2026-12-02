@@ -1,0 +1,39 @@
+name: Daily release (one upload per channel per day)
+on:
+  schedule: [{ cron: "15 6 * * *" }]   # 08:15 SA time
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - name: Move today's item for each channel into the queue (only if that channel uploaded nothing today)
+        id: m
+        run: |
+          python3 - <<'PY'
+          import glob, json, os, datetime, shutil
+          today = datetime.datetime.now(datetime.timezone.utc).date().isoformat(); moved = []
+          for ch in ("stormwood", "valley"):
+              if os.path.exists("PAUSE_UPLOADS") or os.path.exists("PAUSE_UPLOADS_" + ch): continue
+              if any(json.load(open(f)).get("uploaded", "")[:10] == today for f in glob.glob(f"done/*-{ch}-*.json")): continue
+              if any(not os.path.exists("done/" + os.path.basename(f)) for f in glob.glob(f"queue/*-{ch}-*.json")): continue
+              ready = [f for f in sorted(glob.glob(f"release/{ch}/*.json")) if os.path.basename(f)[:10] <= today]
+              if not ready: continue
+              f = ready[0]; j = json.load(open(f))
+              if j.get("publish_at") == "auto":       # Shorts go public at 20:00 SA time on their release day
+                  j["publish_at"] = today + "T18:00:00Z"
+              json.dump(j, open("queue/" + os.path.basename(f), "w"), indent=1); os.remove(f); moved.append(f)
+          print("moved:", moved)
+          open(os.environ["GITHUB_OUTPUT"], "a").write("moved=" + ("yes" if moved else "no") + "\n")
+          PY
+      - if: steps.m.outputs.moved == 'yes'
+        env: { GH_TOKEN: "${{ github.token }}" }
+        run: |
+          git config user.name "sleep-channels-bot"; git config user.email "bot@users.noreply.github.com"
+          git add -A queue release; git commit -qm "Daily release"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          gh workflow run publish.yml --ref main

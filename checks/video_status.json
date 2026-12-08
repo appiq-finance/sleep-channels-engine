@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-02T07:16:10.261522Z",
+ "checked_at": "2026-12-08T22:05:29.197499Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -11,12 +11,52 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "3",
-    "subscriberCount": "0",
+    "viewCount": "1138",
+    "subscriberCount": "2",
     "hiddenSubscriberCount": false,
-    "videoCount": "5"
+    "videoCount": "13"
    },
    "uploads_seen": [
+    {
+     "id": "jFsNIN3aP_A",
+     "title": "Brown Noise & Rain - Cozy Cabin Loft Sleep Sounds #Shorts",
+     "privacy": "public"
+    },
+    {
+     "id": "J2GsrykSY1c",
+     "title": "Cozy Christmas Cabin - Fireplace & Gentle Snowfall, No Music #Shorts",
+     "privacy": "public"
+    },
+    {
+     "id": "WBu-2L-300k",
+     "title": "Brown Noise & Rain for Sleeping - Cozy Cabin Loft | 8 Hours",
+     "privacy": "public"
+    },
+    {
+     "id": "ZzKuO7E8IeM",
+     "title": "Blizzard Outside, Fireplace Inside - Winter Storm Sleep Sounds #Shorts",
+     "privacy": "public"
+    },
+    {
+     "id": "quNAFtRLMHw",
+     "title": "Crackling Fireplace for Sleep - Cozy Cabin, No Music #Shorts",
+     "privacy": "public"
+    },
+    {
+     "id": "0FnPZYowHMo",
+     "title": "Rain on the Cabin Roof & a Crackling Fireplace - Sleep Sounds #Shorts",
+     "privacy": "public"
+    },
+    {
+     "id": "RZKPCKYCaYE",
+     "title": "Cozy Christmas Ambience - Fireplace & Gentle Snowfall, No Music | Christmas Cabin 8 Hours",
+     "privacy": "public"
+    },
+    {
+     "id": "CnxDbmY--Gs",
+     "title": "Heavy Rain on a Tin Roof - Cabin Attic Sleep Sounds #Shorts",
+     "privacy": "public"
+    },
     {
      "id": "_qlVFqAvPZI",
      "title": "Freezing Rain & Sleet on the Window - Crackling Woodstove | Winter Storm Sleep 8 Hours",
@@ -26,11 +66,6 @@
      "id": "DZ4k-IVDGZA",
      "title": "Crackling Fireplace Sounds for Sleeping - No Music, No Rain | Cozy Cabin Fireplace 8 Hours",
      "privacy": "public"
-    },
-    {
-     "id": "WBu-2L-300k",
-     "title": "Brown Noise & Rain for Sleeping - Cozy Cabin Loft | 8 Hours",
-     "privacy": "private"
     },
     {
      "id": "c4e6fGmqRXQ",
@@ -46,11 +81,6 @@
      "id": "-RRXA08TqiY",
      "title": "Rain on a Cabin Roof and a Crackling Fireplace for Sleep - No Thunder | 8 Hours",
      "privacy": "public"
-    },
-    {
-     "id": "RZKPCKYCaYE",
-     "title": "Cozy Christmas Ambience - Fireplace & Gentle Snowfall, No Music | Christmas Cabin 8 Hours",
-     "privacy": "private"
     },
     {
      "id": "ANBPZJryQ8Q",
@@ -127,13 +157,56 @@
     "commentCount": "0"
    }
   },
+  "J2GsrykSY1c": {
+   "channel": "stormwood",
+   "title": "Cozy Christmas Cabin - Fireplace & Gentle Snowfall, No Music #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "303",
+    "likeCount": "11",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "ZzKuO7E8IeM": {
+   "channel": "stormwood",
+   "title": "Blizzard Outside, Fireplace Inside - Winter Storm Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "452",
+    "likeCount": "9",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
   "RZKPCKYCaYE": {
    "channel": "stormwood",
    "title": "Cozy Christmas Ambience - Fireplace & Gentle Snowfall, No Music | Christmas Cabin 8 Hours",
    "status": {
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2026-12-03T19:00:00Z",
+    "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true,
@@ -143,7 +216,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "0",
+    "viewCount": "3",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -209,8 +282,30 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "2",
+    "viewCount": "5",
     "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "quNAFtRLMHw": {
+   "channel": "stormwood",
+   "title": "Crackling Fireplace for Sleep - Cozy Cabin, No Music #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "48",
+    "likeCount": "2",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -231,8 +326,74 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "0",
+    "viewCount": "1",
     "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "0FnPZYowHMo": {
+   "channel": "stormwood",
+   "title": "Rain on the Cabin Roof & a Crackling Fireplace - Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "30",
+    "likeCount": "1",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "jFsNIN3aP_A": {
+   "channel": "stormwood",
+   "title": "Brown Noise & Rain - Cozy Cabin Loft Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "4",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "CnxDbmY--Gs": {
+   "channel": "stormwood",
+   "title": "Heavy Rain on a Tin Roof - Cabin Attic Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "public",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT46S",
+   "statistics": {
+    "viewCount": "336",
+    "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -265,8 +426,7 @@
    "title": "Brown Noise & Rain for Sleeping - Cozy Cabin Loft | 8 Hours",
    "status": {
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2026-12-07T19:00:00Z",
+    "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true,

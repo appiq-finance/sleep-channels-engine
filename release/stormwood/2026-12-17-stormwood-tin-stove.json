@@ -1,0 +1,42 @@
+{
+ "channel": "stormwood",
+ "recipe": "tin_stove",
+ "seed": 20261221,
+ "hours": 8,
+ "publish_at": "2026-12-21T19:00:00Z",
+ "title": "Rain on a Tin Roof & Crackling Woodstove for Sleeping - Hunting Cabin, No Thunder | 8 Hours",
+ "description": "8 hours in an old hunting cabin near Stormwood: heavy rain drumming on the tin roof and streaming down the windows while a woodstove crackles behind its iron door. No thunder, no music, no talking.\nThe rain never loops, with a gentle fade in and the stove slowly burning down at the end. Made for deep sleep, reading and study.\n\n0:00:00 The rain begins\n0:00:10 Rain on the tin roof and the woodstove (8 hours)\n7:45:00 The stove slowly burns down\n\nStormwood Cabin - Storms outside. Warmth inside.\nNew sessions every Monday and Thursday.\n\nScenes and sounds are original, created with AI tools and edited by Stormwood Cabin.\n\n#rainsounds #tinroofrain #woodstove",
+ "tags": [
+  "rain on tin roof",
+  "rain on tin roof with fireplace",
+  "woodstove sounds",
+  "rain sounds for sleeping",
+  "cabin rain",
+  "heavy rain no thunder",
+  "8 hours rain"
+ ],
+ "image": "assets/scene_tin_stove.png",
+ "thumb": "assets/thumb_tin_stove.jpg",
+ "localizations": {
+  "es": {
+   "title": "Lluvia en Techo de Lámina y Estufa de Leña para Dormir - Cabaña, Sin Truenos | 8 Horas",
+   "description": "8 horas en una vieja cabaña: lluvia intensa sobre el techo de lámina y una estufa de leña crepitando. Sin truenos, sin música.\n\nEscenas y sonidos originales, creados con herramientas de IA y editados por Stormwood Cabin."
+  },
+  "de": {
+   "title": "Regen auf dem Blechdach & Knisternder Holzofen zum Schlafen - Jagdhütte, Kein Donner | 8 Std.",
+   "description": "8 Stunden in einer alten Jagdhütte: starker Regen auf dem Blechdach und ein knisternder Holzofen. Kein Donner, keine Musik.\n\nSzenen und Klänge sind original, mit KI-Werkzeugen erstellt und von Stormwood Cabin bearbeitet."
+  },
+  "fr": {
+   "title": "Pluie sur un Toit en Tôle et Poêle à Bois pour Dormir - Cabane, Sans Tonnerre | 8 Heures",
+   "description": "8 heures dans une vieille cabane de chasse : forte pluie sur le toit en tôle et poêle à bois qui crépite. Sans tonnerre, sans musique.\n\nScènes et sons originaux, créés avec des outils d'IA et montés par Stormwood Cabin."
+  },
+  "pt": {
+   "title": "Chuva no Telhado de Zinco e Fogão a Lenha para Dormir - Cabana, Sem Trovões | 8 Horas",
+   "description": "8 horas numa velha cabana de caça: chuva forte no telhado de zinco e um fogão a lenha crepitando. Sem trovões, sem música.\n\nCenas e sons originais, criados com ferramentas de IA e editados por Stormwood Cabin."
+  },
+  "ja": {
+   "title": "トタン屋根の雨と薪ストーブで眠る - 狩猟小屋、雷なし | 8時間",
+   "description": "古い狩猟小屋での8時間。トタン屋根を打つ強い雨と、パチパチと燃える薪ストーブ。雷なし、音楽なし。\n\n映像と音はオリジナルで、AIツールで作成し、Stormwood Cabinが編集しています。"
+  }
+ }
+}

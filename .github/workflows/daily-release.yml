@@ -15,7 +15,7 @@ jobs:
         id: m
         run: |
           python3 - <<'PY'
-          import glob, json, os, datetime, shutil
+          import glob, json, os, datetime, shutil, re
           today = datetime.datetime.now(datetime.timezone.utc).date().isoformat(); moved = []
           for ch in ("stormwood", "valley"):
               if os.path.exists("PAUSE_UPLOADS") or os.path.exists("PAUSE_UPLOADS_" + ch): continue
@@ -24,6 +24,11 @@ jobs:
               ready = [f for f in sorted(glob.glob(f"release/{ch}/*.json")) if os.path.basename(f)[:10] <= today]
               if not ready: continue
               f = ready[0]; j = json.load(open(f))
+              # {{LINK:<done file name>}} -> link of that long video, once it has been uploaded
+              links = re.findall(r"\{\{LINK:([\w.-]+)\}\}", j.get("description", ""))
+              if any(not os.path.exists(f"done/{n}.json") for n in links): continue
+              for n in links:
+                  j["description"] = j["description"].replace("{{LINK:%s}}" % n, json.load(open(f"done/{n}.json"))["url"])
               if j.get("publish_at") == "auto":       # Shorts go public at 20:00 SA time on their release day
                   j["publish_at"] = today + "T18:00:00Z"
               json.dump(j, open("queue/" + os.path.basename(f), "w"), indent=1); os.remove(f); moved.append(f)

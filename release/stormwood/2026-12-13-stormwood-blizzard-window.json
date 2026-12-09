@@ -1,0 +1,42 @@
+{
+ "channel": "stormwood",
+ "recipe": "wind_snow",
+ "seed": 20261214,
+ "hours": 8,
+ "publish_at": "2026-12-14T19:00:00Z",
+ "title": "Blizzard Sounds for Sleeping - Howling Wind & Snow on the Cabin Window, No Fire | 8 Hours",
+ "description": "8 hours of a blizzard heard from the upstairs bedroom of Stormwood Cabin: howling wind around the log walls and snow hissing against the frosted window. No fire, no music, no talking.\nThe storm rises and falls gently and never loops, with a soft fade in and a slow fade out at the end. Made for deep sleep, white noise lovers and cold winter nights.\n\n0:00:00 The blizzard arrives\n0:00:10 Howling wind and snow on the window (8 hours)\n7:59:00 The storm fades\n\nStormwood Cabin - Storms outside. Warmth inside.\nNew sessions every Monday and Thursday.\n\nScenes and sounds are original, created with AI tools and edited by Stormwood Cabin.\n\n#blizzard #windsounds #sleepsounds",
+ "tags": [
+  "blizzard sounds for sleeping",
+  "howling wind sounds",
+  "snowstorm sounds",
+  "winter storm sleep",
+  "wind and snow",
+  "blizzard ambience",
+  "8 hours blizzard"
+ ],
+ "image": "assets/scene_blizzard_window.png",
+ "thumb": "assets/thumb_blizzard_window.jpg",
+ "localizations": {
+  "es": {
+   "title": "Sonidos de Ventisca para Dormir - Viento Aullante y Nieve en la Ventana | 8 Horas",
+   "description": "8 horas de ventisca desde el dormitorio de Stormwood Cabin: viento aullante y nieve contra la ventana. Sin fuego, sin música.\n\nEscenas y sonidos originales, creados con herramientas de IA y editados por Stormwood Cabin."
+  },
+  "de": {
+   "title": "Schneesturm zum Einschlafen - Heulender Wind & Schnee am Fenster | 8 Stunden",
+   "description": "8 Stunden Schneesturm aus dem Schlafzimmer der Stormwood Cabin: heulender Wind und Schnee am Fenster. Kein Feuer, keine Musik.\n\nSzenen und Klänge sind original, mit KI-Werkzeugen erstellt und von Stormwood Cabin bearbeitet."
+  },
+  "fr": {
+   "title": "Bruit de Blizzard pour Dormir - Vent Hurlant et Neige sur la Vitre | 8 Heures",
+   "description": "8 heures de blizzard depuis la chambre de Stormwood Cabin : vent hurlant et neige contre la vitre. Sans feu, sans musique.\n\nScènes et sons originaux, créés avec des outils d'IA et montés par Stormwood Cabin."
+  },
+  "pt": {
+   "title": "Sons de Nevasca para Dormir - Vento Uivante e Neve na Janela | 8 Horas",
+   "description": "8 horas de nevasca no quarto da Stormwood Cabin: vento uivante e neve na janela. Sem fogo, sem música.\n\nCenas e sons originais, criados com ferramentas de IA e editados por Stormwood Cabin."
+  },
+  "ja": {
+   "title": "眠れる吹雪の音 - 窓に吹きつける風と雪 | 8時間",
+   "description": "ストームウッド・キャビンの寝室で聴く吹雪の8時間。うなる風と窓に当たる雪。暖炉なし、音楽なし。\n\n映像と音はオリジナルで、AIツールで作成し、Stormwood Cabinが編集しています。"
+  }
+ }
+}

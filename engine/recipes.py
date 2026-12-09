@@ -293,3 +293,20 @@ def sleet_stove(n, r, fire_level=1.0):
 for f in (tent_rain, summer_storm, sleet_stove):
     RECIPES[f.__name__] = f
 HAS_FIRE.add("sleet_stove")
+
+
+def christmas_eve(n, r, fire_level=1.0):
+    """Christmas Eve in the cabin loft: the fire downstairs burned low and far away, a steadier snowy breeze
+    against the eaves, soft snow ticking on the glass. Quieter and more 'outside' than christmas_fire. No music, no bells."""
+    hush = np.stack([lowpass(c, 900) for c in _wind(n, r, 0.6)])
+    far_fire = np.stack([lowpass(c, 2500) for c in _hearth(n, r, 0.5)])
+    return 0.55 * far_fire + 0.40 * norm(hush) + 0.12 * _snow_on_glass(n, r) + 0.10 * norm(room_tone(n, r))
+
+
+def tin_stove(n, r, fire_level=1.0):
+    """hunting cabin: heavy rain drumming on a tin roof with a crackling woodstove inside."""
+    return 0.85 * _tin_rain(n, r) + 0.75 * _hearth(n, r, fire_level) + 0.06 * norm(room_tone(n, r))
+
+
+RECIPES.update({f.__name__: f for f in (christmas_eve, tin_stove)})
+HAS_FIRE.update({"christmas_eve", "tin_stove"})

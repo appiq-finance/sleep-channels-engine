@@ -1,0 +1,42 @@
+{
+ "channel": "valley",
+ "recipe": "waterfall",
+ "seed": 20261126,
+ "hours": 8,
+ "publish_at": "2026-12-10T18:00:00Z",
+ "title": "Waterfall Sounds for Sleeping - No Music | Fern Gorge Waterfall 8 Hours",
+ "description": "8 hours of a waterfall falling into a misty plunge pool in a quiet fern gorge at dusk. A steady, full roar with soft splashing close by and a deep low rumble from the pool. No music, no birds, no talking.\nThe water never loops, with a gentle fade in and a slow fade out at the end. Made for falling asleep, staying asleep, reading and study.\n\n0:00:00 Waterfall begins\n0:00:10 Fern gorge waterfall (8 hours)\n\nValley & Tide - nature sounds from wild places, for deep sleep.\nNew sessions every Tuesday, Thursday and Saturday.\n\nScenes and sounds are original, created with AI tools and edited by Valley & Tide.\n\n#waterfallsounds #whitenoise #sleepsounds",
+ "tags": [
+  "waterfall sounds for sleeping",
+  "waterfall sounds no music",
+  "waterfall white noise",
+  "nature sounds for sleep",
+  "8 hours waterfall",
+  "water sounds",
+  "sleep sounds"
+ ],
+ "image": "assets/vt_scene_waterfall.png",
+ "thumb": "assets/vt_thumb_waterfall.jpg",
+ "localizations": {
+  "es": {
+   "title": "Sonido de Cascada para Dormir - Sin M\u00fasica | Cascada en un Barranco de Helechos 8 Horas",
+   "description": "8 horas de una cascada que cae en una poza con niebla, en un tranquilo barranco de helechos al anochecer. Sin m\u00fasica, sin p\u00e1jaros, sin voces.\n\nEscenas y sonidos originales, creados con herramientas de IA y editados por Valley & Tide."
+  },
+  "de": {
+   "title": "Wasserfall Ger\u00e4usche zum Einschlafen - Ohne Musik | Wasserfall in einer Farnschlucht 8 Stunden",
+   "description": "8 Stunden Wasserfall in einer stillen Farnschlucht in der D\u00e4mmerung, mit nebligem Becken. Keine Musik, keine V\u00f6gel, keine Stimmen.\n\nSzenen und Kl\u00e4nge sind original, mit KI-Werkzeugen erstellt und von Valley & Tide bearbeitet."
+  },
+  "fr": {
+   "title": "Bruit de Cascade pour Dormir - Sans Musique | Cascade dans une Gorge de Foug\u00e8res 8 Heures",
+   "description": "8 heures d'une cascade qui tombe dans un bassin brumeux, au creux d'une gorge de foug\u00e8res au cr\u00e9puscule. Sans musique, sans oiseaux, sans voix.\n\nSc\u00e8nes et sons originaux, cr\u00e9\u00e9s avec des outils d'IA et mont\u00e9s par Valley & Tide."
+  },
+  "pt": {
+   "title": "Som de Cachoeira para Dormir - Sem M\u00fasica | Cachoeira num Vale de Samambaias 8 Horas",
+   "description": "8 horas de uma cachoeira caindo num po\u00e7o com n\u00e9voa, num vale tranquilo de samambaias ao entardecer. Sem m\u00fasica, sem p\u00e1ssaros, sem vozes.\n\nCenas e sons originais, criados com ferramentas de IA e editados por Valley & Tide."
+  },
+  "ja": {
+   "title": "\u7720\u308c\u308b\u6edd\u306e\u97f3 - \u97f3\u697d\u306a\u3057 | \u30b7\u30c0\u306e\u6e13\u8c37\u306e\u6edd 8\u6642\u9593",
+   "description": "\u5915\u66ae\u308c\u306e\u30b7\u30c0\u306e\u6e13\u8c37\u3067\u3001\u9727\u306e\u7acb\u3064\u6edd\u3064\u307c\u306b\u843d\u3061\u308b\u6edd\u306e\u97f3\u30928\u6642\u9593\u3002\u97f3\u697d\u306a\u3057\u3001\u9ce5\u306e\u58f0\u306a\u3057\u3001\u8a71\u3057\u58f0\u306a\u3057\u3002\n\n\u6620\u50cf\u3068\u97f3\u306f\u30aa\u30ea\u30b8\u30ca\u30eb\u3067\u3001AI\u30c4\u30fc\u30eb\u3067\u4f5c\u6210\u3057\u3001Valley & Tide\u304c\u7de8\u96c6\u3057\u3066\u3044\u307e\u3059\u3002"
+  }
+ }
+}

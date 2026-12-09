@@ -1,0 +1,42 @@
+{
+ "channel": "valley",
+ "recipe": "tent_rain",
+ "seed": 20261201,
+ "hours": 8,
+ "publish_at": "2026-12-12T18:00:00Z",
+ "title": "Rain on Tent Sounds for Sleeping - No Thunder | Pine Forest 8 Hours",
+ "description": "8 hours of steady rain on a small tent pitched in a tall pine forest at night. Soft taps on the tent close by, the hush of rain on the forest outside and the odd heavier drip from the pines. No thunder, no music, no talking.\nThe rain never loops, with a gentle fade in and a slow fade out at the end. Made for falling asleep, staying asleep, reading and study.\n\n0:00:00 Rain begins\n0:00:10 Rain on the tent (8 hours)\n\nValley & Tide - nature sounds from wild places, for deep sleep.\nNew sessions every Tuesday, Thursday and Saturday.\n\nScenes and sounds are original, created with AI tools and edited by Valley & Tide.\n\n#rainontent #rainsounds #sleepsounds",
+ "tags": [
+  "rain on tent sounds",
+  "rain on tent no thunder",
+  "rain on tent for sleeping",
+  "camping rain sounds",
+  "rain sounds for sleeping",
+  "8 hours rain",
+  "sleep sounds"
+ ],
+ "image": "assets/vt_scene_tent_rain.png",
+ "thumb": "assets/vt_thumb_tent_rain.jpg",
+ "localizations": {
+  "es": {
+   "title": "Sonido de Lluvia sobre una Tienda para Dormir - Sin Truenos | Bosque de Pinos 8 Horas",
+   "description": "8 horas de lluvia constante sobre una peque\u00f1a tienda de campa\u00f1a en un bosque de pinos de noche. Sin truenos, sin m\u00fasica, sin voces.\n\nEscenas y sonidos originales, creados con herramientas de IA y editados por Valley & Tide."
+  },
+  "de": {
+   "title": "Regen aufs Zelt zum Einschlafen - Ohne Donner | Kiefernwald 8 Stunden",
+   "description": "8 Stunden gleichm\u00e4\u00dfiger Regen auf ein kleines Zelt in einem n\u00e4chtlichen Kiefernwald. Kein Donner, keine Musik, keine Stimmen.\n\nSzenen und Kl\u00e4nge sind original, mit KI-Werkzeugen erstellt und von Valley & Tide bearbeitet."
+  },
+  "fr": {
+   "title": "Bruit de Pluie sur une Tente pour Dormir - Sans Tonnerre | For\u00eat de Pins 8 Heures",
+   "description": "8 heures de pluie r\u00e9guli\u00e8re sur une petite tente dans une for\u00eat de pins, la nuit. Sans tonnerre, sans musique, sans voix.\n\nSc\u00e8nes et sons originaux, cr\u00e9\u00e9s avec des outils d'IA et mont\u00e9s par Valley & Tide."
+  },
+  "pt": {
+   "title": "Som de Chuva na Barraca para Dormir - Sem Trov\u00f5es | Floresta de Pinheiros 8 Horas",
+   "description": "8 horas de chuva constante numa pequena barraca numa floresta de pinheiros \u00e0 noite. Sem trov\u00f5es, sem m\u00fasica, sem vozes.\n\nCenas e sons originais, criados com ferramentas de IA e editados por Valley & Tide."
+  },
+  "ja": {
+   "title": "\u30c6\u30f3\u30c8\u306b\u964d\u308b\u96e8\u306e\u97f3\u3067\u7720\u308b - \u96f7\u306a\u3057 | \u677e\u6797 8\u6642\u9593",
+   "description": "\u591c\u306e\u677e\u6797\u306b\u5f35\u3063\u305f\u5c0f\u3055\u306a\u30c6\u30f3\u30c8\u306b\u964d\u308a\u7d9a\u304f\u96e8\u306e\u97f3\u30928\u6642\u9593\u3002\u96f7\u306a\u3057\u3001\u97f3\u697d\u306a\u3057\u3001\u8a71\u3057\u58f0\u306a\u3057\u3002\n\n\u6620\u50cf\u3068\u97f3\u306f\u30aa\u30ea\u30b8\u30ca\u30eb\u3067\u3001AI\u30c4\u30fc\u30eb\u3067\u4f5c\u6210\u3057\u3001Valley & Tide\u304c\u7de8\u96c6\u3057\u3066\u3044\u307e\u3059\u3002"
+  }
+ }
+}

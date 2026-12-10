@@ -13,5 +13,6 @@
   "cabin ambience",
   "shorts"
  ],
- "image": "assets/scene_christmas_eve.png"
+ "image": "assets/scene_christmas_eve.png",
+ "app_text": true
 }

@@ -1,6 +1,6 @@
 name: Daily release (one upload per channel per day)
 on:
-  schedule: [{ cron: "15 6 * * *" }]   # 08:15 SA time
+  schedule: [{ cron: "15 6 * * *" }, { cron: "15 12 * * *" }, { cron: "15 17 * * *" }]   # 3 tries a day: GitHub sometimes runs cron hours late or skips it
   workflow_dispatch:
 permissions:
   contents: write
@@ -29,6 +29,12 @@ jobs:
               if any(not os.path.exists(f"done/{n}.json") for n in links): continue
               for n in links:
                   j["description"] = j["description"].replace("{{LINK:%s}}" % n, json.load(open(f"done/{n}.json"))["url"])
+              # a long video needs time to render and process: if its publish time is too close or past, wait for the next free day
+              now = datetime.datetime.now(datetime.timezone.utc)
+              if j.get("publish_at") not in (None, "auto") and datetime.datetime.fromisoformat(j["publish_at"].replace("Z", "+00:00")) < now + datetime.timedelta(hours=7):
+                  print("too late for", f); continue
+              if j.get("publish_at") == "auto" and now.hour >= 16:      # Shorts released after 18:00 UTC would be late
+                  continue
               if j.get("publish_at") == "auto":       # Shorts go public at 20:00 SA time on their release day
                   j["publish_at"] = today + "T18:00:00Z"
               json.dump(j, open("queue/" + os.path.basename(f), "w"), indent=1); os.remove(f); moved.append(f)

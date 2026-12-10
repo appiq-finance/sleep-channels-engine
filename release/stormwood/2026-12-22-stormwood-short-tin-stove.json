@@ -13,5 +13,6 @@
   "cabin ambience",
   "shorts"
  ],
- "image": "assets/scene_tin_stove.png"
+ "image": "assets/scene_tin_stove.png",
+ "app_text": true
 }

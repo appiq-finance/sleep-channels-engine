@@ -13,5 +13,6 @@
   "cabin ambience",
   "shorts"
  ],
- "image": "assets/scene_blizzard_window.png"
+ "image": "assets/scene_blizzard_window.png",
+ "app_text": true
 }

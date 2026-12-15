@@ -3,7 +3,7 @@
  "recipe": "tent_rain",
  "seed": 20261201,
  "hours": 8,
- "publish_at": "2026-12-13T18:00:00Z",
+ "publish_at": "2026-12-18T18:00:00Z",
  "title": "Rain on Tent Sounds for Sleeping - No Thunder | Pine Forest 8 Hours",
  "description": "8 hours of steady rain on a small tent pitched in a tall pine forest at night. Soft taps on the tent close by, the hush of rain on the forest outside and the odd heavier drip from the pines. No thunder, no music, no talking.\nThe rain never loops, with a gentle fade in and a slow fade out at the end. Made for falling asleep, staying asleep, reading and study.\n\n0:00:00 Rain begins\n0:00:10 Rain on the tent (8 hours)\n\nValley & Tide - nature sounds from wild places, for deep sleep.\nNew sessions every Tuesday, Thursday and Saturday.\n\nScenes and sounds are original, created with AI tools and edited by Valley & Tide.\n\n#rainontent #rainsounds #sleepsounds",
  "tags": [
@@ -38,5 +38,6 @@
    "title": "テントに降る雨の音で眠る - 雷なし | 松林 8時間",
    "description": "夜の松林に張った小さなテントに降り続く雨の音を8時間。雷なし、音楽なし、話し声なし。\n\n映像と音はオリジナルで、AIツールで作成し、Valley & Tideが編集しています。"
   }
- }
+ },
+ "animate": "fire,rain_all"
 }

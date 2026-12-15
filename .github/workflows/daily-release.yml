@@ -1,6 +1,6 @@
 name: Daily release (one upload per channel per day)
 on:
-  schedule: [{ cron: "15 6 * * *" }, { cron: "15 12 * * *" }, { cron: "15 17 * * *" }]   # 3 tries a day: GitHub sometimes runs cron hours late or skips it
+  schedule: [{ cron: "15 */2 * * *" }]   # every 2 hours: GitHub often runs cron hours late; one upload per channel per day is still enforced
   workflow_dispatch:
 permissions:
   contents: write
@@ -31,12 +31,17 @@ jobs:
                   j["description"] = j["description"].replace("{{LINK:%s}}" % n, json.load(open(f"done/{n}.json"))["url"])
               # a long video needs time to render and process: if its publish time is too close or past, wait for the next free day
               now = datetime.datetime.now(datetime.timezone.utc)
-              if j.get("publish_at") not in (None, "auto") and datetime.datetime.fromisoformat(j["publish_at"].replace("Z", "+00:00")) < now + datetime.timedelta(hours=7):
-                  print("too late for", f); continue
-              if j.get("publish_at") == "auto" and now.hour >= 16:      # Shorts released after 18:00 UTC would be late
-                  continue
-              if j.get("publish_at") == "auto":       # Shorts go public at 20:00 SA time on their release day
+              if j.get("publish_at") == "auto":       # Shorts go public at 20:00 SA time (18:00 UTC), today or the next day
                   j["publish_at"] = today + "T18:00:00Z"
+                  min_lead = 1
+              else:
+                  min_lead = 7                        # 8-hour videos need time to render, upload and process
+              pub = datetime.datetime.fromisoformat(j["publish_at"].replace("Z", "+00:00"))
+              while pub < now + datetime.timedelta(hours=min_lead):   # GitHub ran late: keep the time of day, move to the next day
+                  pub += datetime.timedelta(days=1)
+              if pub.isoformat()[:16] != j["publish_at"][:16]:
+                  print("re-dated", f, "to", pub.isoformat())
+              j["publish_at"] = pub.strftime("%Y-%m-%dT%H:%M:%SZ")
               json.dump(j, open("queue/" + os.path.basename(f), "w"), indent=1); os.remove(f); moved.append(f)
           print("moved:", moved)
           open(os.environ["GITHUB_OUTPUT"], "a").write("moved=" + ("yes" if moved else "no") + "\n")

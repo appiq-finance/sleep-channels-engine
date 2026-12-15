@@ -14,5 +14,6 @@
   "shorts"
  ],
  "image": "assets/scene_blizzard_window.png",
- "app_text": true
+ "app_text": true,
+ "animate": "fire,blizzard"
 }

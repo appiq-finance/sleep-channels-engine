@@ -3,7 +3,7 @@
  "recipe": "summer_storm",
  "seed": 20261205,
  "hours": 8,
- "publish_at": "2026-12-14T18:00:00Z",
+ "publish_at": "2026-12-19T18:00:00Z",
  "title": "Thunderstorm Sounds for Sleeping - Australian Summer Storm | 8 Hours",
  "description": "8 hours of a warm summer thunderstorm over the Australian bush: heavy rain on gum trees and red earth, warm gusts and slow, rolling thunder far off. The thunder rolls in gently, with no sharp cracks. No music, no talking.\nThe storm never loops, with a gentle fade in and a slow fade out at the end. Made for falling asleep and staying asleep.\n\n0:00:00 The storm arrives\n0:00:10 Summer thunderstorm (8 hours)\n\nValley & Tide - nature sounds from wild places, for deep sleep.\nNew sessions every Tuesday, Thursday and Saturday.\n\nScenes and sounds are original, created with AI tools and edited by Valley & Tide.\n\n#thunderstorm #rainsounds #sleepsounds",
  "tags": [
@@ -38,5 +38,6 @@
    "title": "眠れる雷雨の音 - オーストラリアの夏の嵐 | 8時間",
    "description": "オーストラリアの原野に降る夏の雷雨を8時間。強い雨、あたたかい風、遠くでゆっくり鳴る雷。音楽なし、話し声なし。\n\n映像と音はオリジナルで、AIツールで作成し、Valley & Tideが編集しています。"
   }
- }
+ },
+ "animate": "rain_all"
 }

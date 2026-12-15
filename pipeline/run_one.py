@@ -87,15 +87,29 @@ def main():
         ov = f"{work}/{name}_app.png"   # app line (approved by Lucinda 10 Dec): fades in for the last ~13 seconds only
         sh(sys.executable, f"{ROOT}/tools/app_overlay.py", ov, "Free app: Sleep Properly", "on Google Play (Android)")
         app = bool(job.get("app_text"))
-        sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-i", img, "-loop", "1", "-i", ov, "-i", audio, "-filter_complex",
-           f"[0:v]scale=-2:2400,crop=1350:2400,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
-           f":d={n}:s=1080x1920:fps=30,format=yuv420p[b];"
+        if job.get("animate"):
+            loop = f"{work}/{name}_loop.mp4"
+            sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
+            vin = ["-stream_loop", "-1", "-i", loop]
+            base = "[0:v]scale=-2:1920,crop=1080:1920,fps=30,format=yuv420p[b];"
+        else:
+            vin = ["-loop", "1", "-i", img]
+            base = (f"[0:v]scale=-2:2400,crop=1350:2400,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+                    f":d={n}:s=1080x1920:fps=30,format=yuv420p[b];")
+        sh("ffmpeg", "-y", "-loglevel", "error", *vin, "-loop", "1", "-i", ov, "-i", audio, "-filter_complex",
+           base
            + (f"[1:v]format=rgba,fade=t=in:st={secs - 13}:d=1.5:alpha=1[o];[b][o]overlay=0:0:shortest=1,format=yuv420p[v]"
               if app else "[b]null[v]"), "-map", "[v]", "-map", "2:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
            "-t", secs, "-movflags", "+faststart", video)
     else:
-        sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "1", "-i", img, "-i", audio,
+        if job.get("animate"):   # seamless 20 s animated loop of the scene, repeated for the full length without re-encoding
+            loop = f"{work}/{name}_loop.mp4"
+            sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
+            sh("ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", loop, "-i", audio, "-map", "0:v", "-map", "1:a",
+               "-c:v", "copy", "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)
+        else:
+          sh("ffmpeg", "-y", "-loglevel", "error", "-loop", "1", "-framerate", "1", "-i", img, "-i", audio,
            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p",
            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "20", "-g", "10",
            "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)

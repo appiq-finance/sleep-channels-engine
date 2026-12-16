@@ -1,0 +1,21 @@
+{
+ "channel": "stormwood",
+ "short": true,
+ "seconds": 45,
+ "recipe": "rain_only",
+ "seed": 20261115,
+ "publish_at": "auto",
+ "title": "Heavy Rain on a Log Cabin Roof - No Thunder, No Music #Shorts",
+ "description": "Heavy rain on a log cabin roof, heard from a warm bed inside.\nFull 8-hour version for sleep: https://youtu.be/ANBPZJryQ8Q\n\nStormwood Cabin - Storms outside. Warmth inside.\nScenes and sounds are original, created with AI tools and edited by Stormwood Cabin.\n\n#Shorts #rainsounds #cabinambience #sleepsounds",
+ "tags": [
+  "heavy rain on a log cabin roof",
+  "sleep sounds",
+  "cabin ambience",
+  "shorts"
+ ],
+ "image": "assets/stormwood_cabin_clean.png",
+ "crop_x": 0.62,
+ "animate": "rain",
+ "app_text": true,
+ "replaces": "https://youtu.be/jAtRvdccXQk"
+}

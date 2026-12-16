@@ -91,14 +91,16 @@ def main():
         ov = f"{work}/{name}_app.png"   # app line (approved by Lucinda 10 Dec): fades in for the last ~13 seconds only
         sh(sys.executable, f"{ROOT}/tools/app_overlay.py", ov, "Free app: Sleep Properly", "on Google Play (Android)")
         app = bool(job.get("app_text"))
+        cx = float(job.get("crop_x", 0.5))   # which part of the wide picture the vertical frame shows (0 left, 1 right)
+        assert 0 <= cx <= 1, "crop_x must be between 0 and 1"
         if job.get("animate"):
             loop = f"{work}/{name}_loop.mp4"
             sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
             vin = ["-stream_loop", "-1", "-i", loop]
-            base = "[0:v]scale=-2:1920,crop=1080:1920,fps=30,format=yuv420p[b];"
+            base = f"[0:v]scale=-2:1920,crop=1080:1920:x=(iw-1080)*{cx},fps=30,format=yuv420p[b];"
         else:
             vin = ["-loop", "1", "-i", img]
-            base = (f"[0:v]scale=-2:2400,crop=1350:2400,zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
+            base = (f"[0:v]scale=-2:2400,crop=1350:2400:x=(iw-1350)*{cx},zoompan=z='1+0.08*on/{n}':x='iw/2-(iw/zoom/2)':y='ih/2-(ih/zoom/2)'"
                     f":d={n}:s=1080x1920:fps=30,format=yuv420p[b];")
         sh("ffmpeg", "-y", "-loglevel", "error", *vin, "-loop", "1", "-i", ov, "-i", audio, "-filter_complex",
            base

@@ -65,6 +65,10 @@ def main():
     assert 0 < len(sn["title"]) <= 100 and not any(c in sn["title"] for c in "<>"), "title not allowed"
     assert len(sn["description"].encode()) <= 5000 and not any(c in sn["description"] for c in "<>"), "description not allowed"
     assert sum(len(t) + (2 if " " in t else 0) for t in sn["tags"]) + len(sn["tags"]) <= 500, "tags too long"
+    # the picture in the video must be a clean scene: title cards have wording that a vertical Short cuts off (16 Dec)
+    pic = os.path.basename(job["image"]).rsplit(".", 1)[0]
+    assert pic.startswith(("scene_", "vt_scene_")) or pic.endswith("_clean"), \
+        f"{job['image']} is not a clean scene picture (wording belongs on the thumbnail only)"
     print("metadata ok", flush=True)
     # 1 image (kept in the repo once fetched)
     img = os.path.join(ROOT, job["image"])

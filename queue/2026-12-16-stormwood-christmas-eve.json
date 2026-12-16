@@ -1,0 +1,43 @@
+{
+ "channel": "stormwood",
+ "recipe": "christmas_eve",
+ "seed": 20261217,
+ "hours": 8,
+ "publish_at": "2026-12-19T19:00:00Z",
+ "title": "Christmas Eve Ambience - Gentle Snowfall & Distant Fireplace, No Music | Cozy Cabin Loft 8 Hours",
+ "description": "8 hours of Christmas Eve in the loft of Stormwood Cabin: the tree lights are on, snow falls softly outside, a gentle winter breeze brushes the eaves and the fire crackles low downstairs. No music, no bells, no talking.\nThe sound never loops, with a gentle fade in and the fire slowly burning down at the end. Made for falling asleep, reading and quiet holiday evenings.\n\n0:00:00 Christmas Eve begins\n0:00:10 Snowfall and the distant fire (8 hours)\n7:45:00 The fire slowly burns down\n\nStormwood Cabin - Storms outside. Warmth inside.\nNew sessions every Monday and Thursday.\n\nScenes and sounds are original, created with AI tools and edited by Stormwood Cabin.\n\n#christmasambience #snowfall #sleepsounds",
+ "tags": [
+  "christmas eve ambience",
+  "christmas ambience no music",
+  "snowfall sounds",
+  "fireplace sounds",
+  "cozy christmas cabin",
+  "christmas sleep sounds",
+  "8 hours christmas"
+ ],
+ "image": "assets/scene_christmas_eve.png",
+ "thumb": "assets/thumb_christmas_eve.jpg",
+ "localizations": {
+  "es": {
+   "title": "Ambiente de Nochebuena - Nieve Suave y Chimenea Lejana, Sin M\u00fasica | Caba\u00f1a Acogedora 8 Horas",
+   "description": "8 horas de Nochebuena en el altillo de Stormwood Cabin: nieve suave afuera, brisa invernal y la chimenea abajo. Sin m\u00fasica, sin campanas.\n\nEscenas y sonidos originales, creados con herramientas de IA y editados por Stormwood Cabin."
+  },
+  "de": {
+   "title": "Heiligabend-Atmosph\u00e4re - Sanfter Schneefall & Kaminfeuer, Ohne Musik | Gem\u00fctliche H\u00fctte 8 Std.",
+   "description": "8 Stunden Heiligabend im Dachgeschoss der Stormwood Cabin: leiser Schneefall, Winterbrise und das Kaminfeuer unten. Keine Musik, keine Glocken.\n\nSzenen und Kl\u00e4nge sind original, mit KI-Werkzeugen erstellt und von Stormwood Cabin bearbeitet."
+  },
+  "fr": {
+   "title": "Ambiance R\u00e9veillon de No\u00ebl - Neige Douce et Chemin\u00e9e Lointaine, Sans Musique | Chalet 8 Heures",
+   "description": "8 heures de r\u00e9veillon dans la mezzanine de Stormwood Cabin : neige douce, brise d'hiver et feu de chemin\u00e9e en bas. Sans musique, sans cloches.\n\nSc\u00e8nes et sons originaux, cr\u00e9\u00e9s avec des outils d'IA et mont\u00e9s par Stormwood Cabin."
+  },
+  "pt": {
+   "title": "Ambiente de V\u00e9spera de Natal - Neve Suave e Lareira Distante, Sem M\u00fasica | Cabana 8 Horas",
+   "description": "8 horas de v\u00e9spera de Natal no mezanino da Stormwood Cabin: neve suave, brisa de inverno e a lareira l\u00e1 embaixo. Sem m\u00fasica, sem sinos.\n\nCenas e sons originais, criados com ferramentas de IA e editados por Stormwood Cabin."
+  },
+  "ja": {
+   "title": "\u30af\u30ea\u30b9\u30de\u30b9\u30a4\u30d6\u306e\u74b0\u5883\u97f3 - \u9759\u304b\u306a\u96ea\u3068\u9060\u304f\u306e\u6696\u7089\u3001\u97f3\u697d\u306a\u3057 | \u5c71\u5c0f\u5c4b\u306e\u30ed\u30d5\u30c8 8\u6642\u9593",
+   "description": "\u30b9\u30c8\u30fc\u30e0\u30a6\u30c3\u30c9\u30fb\u30ad\u30e3\u30d3\u30f3\u306e\u30ed\u30d5\u30c8\u3067\u904e\u3054\u3059\u30af\u30ea\u30b9\u30de\u30b9\u30a4\u30d6\u306e8\u6642\u9593\u3002\u9759\u304b\u306a\u96ea\u3001\u51ac\u306e\u305d\u3088\u98a8\u3001\u968e\u4e0b\u306e\u6696\u7089\u3002\u97f3\u697d\u306a\u3057\u3001\u9234\u306e\u97f3\u306a\u3057\u3002\n\n\u6620\u50cf\u3068\u97f3\u306f\u30aa\u30ea\u30b8\u30ca\u30eb\u3067\u3001AI\u30c4\u30fc\u30eb\u3067\u4f5c\u6210\u3057\u3001Stormwood Cabin\u304c\u7de8\u96c6\u3057\u3066\u3044\u307e\u3059\u3002"
+  }
+ },
+ "animate": "fire,snow"
+}

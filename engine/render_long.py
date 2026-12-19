@@ -9,6 +9,10 @@ from scipy import signal
 from recipes import RECIPES, HAS_FIRE
 
 BLOCK, XF = 300, 6          # seconds per block, crossfade seconds
+# Recipes whose loudest layers drift slowly (wind, snow): a 6 s join squeezes the level difference between two
+# independent blocks into a few seconds and the quality check sees a jump (Christmas Eve, 19 Dec: 4 jumps, all at
+# joins). These get a 30 s equal-power crossfade, which suits independent blocks (no dip in the middle).
+SMOOTH_JOIN = {"christmas_eve": 30}
 CEIL = 10 ** (-2.0 / 20)    # true-peak ceiling
 
 
@@ -18,9 +22,16 @@ def eq(mix):
     return 0.75 * mix + 0.25 * signal.sosfiltfilt(sos, mix)
 
 
+def join(recipe):
+    """crossfade length and fade-in curve for the joins between blocks"""
+    xf = SMOOTH_JOIN.get(recipe, XF)
+    t = np.linspace(0, np.pi / 2, xf * SR, dtype=np.float32)
+    return xf, (np.sin(t) if recipe in SMOOTH_JOIN else np.sin(t) ** 2)
+
+
 def make_block(args):
     recipe, seed, i, secs, fire_level = args
-    n = (secs + XF) * SR
+    n = (secs + join(recipe)[0]) * SR
     return i, eq(RECIPES[recipe](n, rng([seed, i]), fire_level)).astype(np.float32)
 
 
@@ -53,8 +64,9 @@ def main():
         if recipe in HAS_FIRE:   # fire dies down slowly over the last 15 minutes
             fl = {nb - 3: 0.75, nb - 2: 0.5, nb - 1: 0.25}.get(i, 1.0)
         jobs.append((recipe, seed, i, BLOCK, fl))
-    xn = XF * SR
-    up = np.sin(np.linspace(0, np.pi / 2, xn, dtype=np.float32)) ** 2
+    xf, up = join(recipe)
+    xn = xf * SR
+    down = np.cos(np.linspace(0, np.pi / 2, xn, dtype=np.float32)) if recipe in SMOOTH_JOIN else 1 - up
     tmp, pre = out + ".tmp.flac", None
     tail, written, need, energy = None, 0, total * SR, []
     # pass 1: build every block, crossfade the joins, store quietly, measure loudness
@@ -64,7 +76,7 @@ def main():
                 pre = 0.05 / (np.sqrt(np.mean(blk ** 2)) + 1e-12)
             blk = blk * pre
             if tail is not None:
-                blk[:, :xn] = blk[:, :xn] * up + tail * (1 - up)
+                blk[:, :xn] = blk[:, :xn] * up + tail * down
             body, tail = blk[:, :-xn], blk[:, -xn:].copy()
             body = body[:, :max(0, need - written)]
             if body.shape[1] > SR:

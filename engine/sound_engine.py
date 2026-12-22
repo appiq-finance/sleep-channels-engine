@@ -131,6 +131,7 @@ def distant_thunder(n, r, events_per_hour=6):
         start = r.integers(0, max(1, n - dur))
         t = np.arange(dur) / SR
         env = (1 - np.exp(-t / r.uniform(0.6, 1.5))) * np.exp(-t / r.uniform(2.0, 4.0))
+        env[-2 * SR:] *= np.cos(np.linspace(0, np.pi / 2, 2 * SR)) ** 2   # die away fully, no cut-off
         body = lowpass(coloured_noise(dur, "brown", r), r.uniform(90, 160)) * env
         pan = r.uniform(0.3, 0.7)
         out[0, start:start + dur] += body * (1 - pan)

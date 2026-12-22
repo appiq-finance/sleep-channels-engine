@@ -11,8 +11,18 @@ def _roof_rain(n, r, heavy=1.0):
             + 0.50 * norm(roof_drops(n, r, int(240 * heavy))) + 0.06 * norm(eave_drips(n, r, 0.8)))
 
 
+def _tame(x, limit=1.6, win=0.25):
+    """hold back crackle bursts that jump far above the fire's own usual level (sleep-safe): the gain follows the
+    short-term level smoothly, so quiet crackles are untouched and no click is added."""
+    w = int(win * SR)
+    env = np.sqrt(np.maximum(signal.oaconvolve(x ** 2, np.hanning(w) / np.hanning(w).sum(), mode="same"), 1e-12))
+    usual = np.sqrt(np.mean(np.minimum(env, np.percentile(env, 90)) ** 2))
+    return x * np.minimum(1.0, limit * usual / env)
+
+
 def _fire(n, r, level=1.0):
     crackle, pops, hiss, roar = fire_v2(n, r, 1.6 * max(level, 0.15), 0.18 * max(level, 0.15))
+    crackle, pops = _tame(crackle), _tame(pops, 2.5)
     return level * (pan(0.55 * norm(crackle), 0.32) + pan(0.30 * norm(pops), 0.32)
                     + pan(0.05 * norm(hiss), 0.35) + pan(0.18 * norm(roar), 0.4))
 
@@ -147,6 +157,7 @@ def _rolling_thunder(n, r, per_hour=14):
         dur = int(SR * r.uniform(10, 20)); start = r.integers(0, max(1, n - dur)); t = np.arange(dur) / SR
         env = (1 - np.exp(-t / r.uniform(1.5, 3.0))) * np.exp(-t / r.uniform(3.0, 6.0))
         env *= 1 + 0.35 * np.sin(2 * np.pi * t / r.uniform(2.5, 4.5) + r.uniform(0, 6))   # the roll
+        env[-4 * SR:] *= np.cos(np.linspace(0, np.pi / 2, 4 * SR)) ** 2   # roll dies away fully (it used to be cut off mid-rumble)
         env /= env.max()
         b = bandpass(coloured_noise(dur, "brown", r), 35, r.uniform(110, 220), 2)   # audible rumble, not sub-bass
         mid = bandpass(coloured_noise(dur, "pink", r), 140, 600, 2)                # so phones and earbuds hear it too

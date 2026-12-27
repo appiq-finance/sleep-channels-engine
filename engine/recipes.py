@@ -321,3 +321,27 @@ def tin_stove(n, r, fire_level=1.0):
 
 RECIPES.update({f.__name__: f for f in (christmas_eve, tin_stove)})
 HAS_FIRE.update({"christmas_eve", "tin_stove"})
+
+
+# ---- 27 Dec 2026: new videos on the three themes with the most views (blizzard + fire, snowfall + fire, tin roof) ----
+def tin_storm(n, r, fire_level=1.0):
+    """a storm parked over the cabin: heavy rain on the tin roof, gutters running over, frequent far rolling thunder."""
+    gutter = np.stack([lowpass(c, 1800) for c in _stream(n, r)])
+    return 1.0 * norm(_tin_rain(n, r)) + 0.35 * norm(gutter) + 0.8 * THUNDER_GAIN * _rolling_thunder(n, r, 24)
+
+
+def blizzard_hearth(n, r, fire_level=1.0):
+    """deep blizzard heard through thick log walls: low steady wind, big close log fire in both ears, no icy ticking."""
+    wind = np.stack([lowpass(c, 650) for c in _wind(n, r, 0.8)])
+    return 0.70 * norm(wind) + 0.95 * _hearth(n, r, fire_level) + 0.22 * norm(_brown(n, r))
+
+
+def snowed_in(n, r, fire_level=1.0):
+    """snowed in: the fire settles low and warm behind a screen, snow brushes the panes, almost no wind."""
+    fire = np.stack([lowpass(c, 4200) for c in _hearth(n, r, fire_level)])
+    air = np.stack([lowpass(c, 350) for c in _wind(n, r, 0.4)])
+    return 0.90 * norm(fire) + 0.16 * norm(_snow_on_glass(n, r)) + 0.18 * norm(air) + 0.10 * norm(room_tone(n, r))
+
+
+RECIPES.update({f.__name__: f for f in (tin_storm, blizzard_hearth, snowed_in)})
+HAS_FIRE.update({"blizzard_hearth", "snowed_in"})

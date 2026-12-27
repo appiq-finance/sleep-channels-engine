@@ -1,6 +1,9 @@
 {
- "fire":     {"clip_id": "26583810", "credit": "IslandHopper X", "url": "https://videos.pexels.com/video-files/26583810/11964987_1920_1080_24fps.mp4", "start": 10, "end": 66, "join": 1.6, "grade": "null"},
+ "fire": {"clip_id": "26583810", "credit": "IslandHopper X", "url": "https://videos.pexels.com/video-files/26583810/11964987_1920_1080_24fps.mp4", "start": 10, "end": 66, "join": 1.6, "grade": "null"},
  "tin_roof": {"clip_id": "18154174", "credit": "Asep Abdullah", "url": "https://videos.pexels.com/video-files/18154174/18154174-hd_1920_1080_30fps.mp4", "start": 0, "end": 30.8, "join": 1.6, "grade": "eq=gamma=0.6:saturation=0.85,colorbalance=bm=0.04"},
- "rain":     {"clip_id": "15598348", "credit": "Jari Lobo", "url": "https://videos.pexels.com/video-files/15598348/15598348-hd_1920_1080_30fps.mp4", "start": 0, "end": 21.2, "join": 2.4, "grade": "eq=brightness='-0.0314*t/21':eval=frame,eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.05:bh=0.03"},
- "snow":     {"clip_id": "6435127", "credit": "Ruslan Sikunov", "url": "https://videos.pexels.com/video-files/6435127/6435127-hd_1920_1080_30fps.mp4", "start": 0, "end": 20.8, "join": 2.0, "grade": "eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.08:bh=0.06"}
+ "rain": {"clip_id": "15598348", "credit": "Jari Lobo", "url": "https://videos.pexels.com/video-files/15598348/15598348-hd_1920_1080_30fps.mp4", "start": 0, "end": 21.2, "join": 2.4, "grade": "eq=brightness='-0.0314*t/21':eval=frame,eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.05:bh=0.03"},
+ "snow": {"clip_id": "6435127", "credit": "Ruslan Sikunov", "url": "https://videos.pexels.com/video-files/6435127/6435127-hd_1920_1080_30fps.mp4", "start": 0, "end": 20.8, "join": 2.0, "grade": "eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.08:bh=0.06"},
+ "storm_roof": {"clip_id": "26746388", "credit": "Sai zainalin ZN", "url": "https://videos.pexels.com/video-files/26746388/11999462_1920_1080_25fps.mp4", "start": 0, "end": 24.4, "join": 1.6, "grade": "eq=gamma=0.85"},
+ "log_fire": {"clip_id": "11543712", "credit": "Frenk Furth", "url": "https://videos.pexels.com/video-files/11543712/11543712-hd_1920_1080_30fps.mp4", "start": 0, "end": 24.8, "join": 1.6, "grade": "eq=gamma=0.75"},
+ "snow_woods": {"clip_id": "7141985", "credit": "Egidijus Bielskis", "url": "https://videos.pexels.com/video-files/7141985/7141985-hd_1920_1080_30fps.mp4", "start": 0, "end": 25.6, "join": 2.0, "grade": "eq=gamma=0.6:saturation=0.75,colorbalance=bm=0.08:bh=0.06"}
 }

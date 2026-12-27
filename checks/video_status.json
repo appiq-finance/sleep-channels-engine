@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-19T22:28:21.843262Z",
+ "checked_at": "2026-12-27T18:17:12.398771Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -11,10 +11,10 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "1308",
+    "viewCount": "1310",
     "subscriberCount": "4",
     "hiddenSubscriberCount": false,
-    "videoCount": "15"
+    "videoCount": "16"
    },
    "uploads_seen": [
     {
@@ -119,7 +119,7 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "2",
+    "viewCount": "11",
     "subscriberCount": "0",
     "hiddenSubscriberCount": false,
     "videoCount": "4"
@@ -310,7 +310,7 @@
    "channel": "stormwood",
    "title": "Christmas Eve Ambience - Gentle Snowfall & Distant Fireplace, No Music | Cozy Cabin Loft 8 Hours",
    "status": {
-    "uploadStatus": "uploaded",
+    "uploadStatus": "processed",
     "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
@@ -318,8 +318,8 @@
     "madeForKids": false,
     "selfDeclaredMadeForKids": false
    },
-   "processing": "processing",
-   "duration": "P0D",
+   "processing": "succeeded",
+   "duration": "PT8H1S",
    "statistics": {
     "viewCount": "0",
     "likeCount": "0",
@@ -475,8 +475,8 @@
    "processing": "succeeded",
    "duration": "PT46S",
    "statistics": {
-    "viewCount": "15",
-    "likeCount": "0",
+    "viewCount": "16",
+    "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -519,7 +519,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "1",
+    "viewCount": "2",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -585,7 +585,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "0",
+    "viewCount": "9",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",

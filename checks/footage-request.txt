@@ -1,5 +1,4 @@
-2026-12-27T18:30:28Z
-release/stormwood/2026-12-17-stormwood-tin-stove.json
+2026-12-27T18:34:03Z
 release/stormwood/2026-12-18-stormwood-short-blizzard-window.json
 release/stormwood/2026-12-19-stormwood-short-log-roof-clean.json
 release/stormwood/2026-12-21-stormwood-short-rain-fire-clean.json

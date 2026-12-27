@@ -1,7 +1,7 @@
 {
  "channel": "stormwood",
  "short": true,
- "seconds": 45,
+ "seconds": 24,
  "recipe": "rain_only",
  "seed": 20261115,
  "publish_at": "auto",

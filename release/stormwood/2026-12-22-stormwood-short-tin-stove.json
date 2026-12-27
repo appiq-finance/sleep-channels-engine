@@ -1,7 +1,7 @@
 {
  "channel": "stormwood",
  "short": true,
- "seconds": 45,
+ "seconds": 24,
  "recipe": "tin_stove",
  "seed": 20261221,
  "publish_at": "auto",

@@ -32,6 +32,7 @@ def main():
     secs = int(job["seconds"]) if short else int(job["hours"] * 3600)
     dry = os.environ.get("DRY_RUN") == "1"  # test build: everything except signing in and uploading
     if dry and not short: secs = 600
+    if dry and job["publish_at"] == "auto": job["publish_at"] = "2099-01-01T18:00:00Z"
     if dry: job["description"] = __import__("re").sub(r"\{\{LINK:[^}]*\}\}", "https://youtu.be/TEST", job["description"])
     # 0 sign in, confirm the channel, and prove YouTube accepts the title/description (5 s private test, deleted)
     from google.oauth2.credentials import Credentials
@@ -97,9 +98,9 @@ def main():
     # 4 video (still scene, 1080p) + thumbnail
     if short:   # vertical 1080x1920, slow gentle push-in on the scene (no text, no flashing)
         n = secs * 30
-        ov = f"{work}/{name}_app.png"   # app line (approved by Lucinda 10 Dec): fades in for the last ~13 seconds only
+        ov = f"{work}/{name}_app.png"   # app line (approved by Lucinda 10 Dec): fades in for the last ~13 seconds (last third of a Short under 40 s)
         sh(sys.executable, f"{ROOT}/tools/app_overlay.py", ov, "Free app: Sleep Properly", "on Google Play (Android)")
-        app = bool(job.get("app_text"))
+        app = bool(job.get("app_text")); app_s = 13 if secs >= 40 else secs // 3
         cx = float(job.get("crop_x", 0.5))   # which part of the wide picture the vertical frame shows (0 left, 1 right)
         assert 0 <= cx <= 1, "crop_x must be between 0 and 1"
         if footage or job.get("animate"):
@@ -113,7 +114,7 @@ def main():
                     f":d={n}:s=1080x1920:fps=30,format=yuv420p[b];")
         sh("ffmpeg", "-y", "-loglevel", "error", *vin, "-loop", "1", "-i", ov, "-i", audio, "-filter_complex",
            base
-           + (f"[1:v]format=rgba,fade=t=in:st={secs - 13}:d=1.5:alpha=1[o];[b][o]overlay=0:0:shortest=1,format=yuv420p[v]"
+           + (f"[1:v]format=rgba,fade=t=in:st={secs - app_s}:d=1.5:alpha=1[o];[b][o]overlay=0:0:shortest=1,format=yuv420p[v]"
               if app else "[b]null[v]"), "-map", "[v]", "-map", "2:a",
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
            "-t", secs, "-movflags", "+faststart", video)

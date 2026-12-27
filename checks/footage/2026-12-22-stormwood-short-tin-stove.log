@@ -1,8 +1,33 @@
-Traceback (most recent call last):
-  File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 178, in <module>
-    main()
-  File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 54, in main
-    when = datetime.datetime.fromisoformat(job["publish_at"].replace("Z", "+00:00"))
-           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-ValueError: Invalid isoformat string: 'auto'
-exit 1
+metadata ok
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage.py tin_roof /tmp/work/2026-12-22-stormwood-short-tin-stove_footage.mp4
+FOOTAGE {"scene": "tin_roof", "clip_id": "18154174", "loop_s": 29.2, "want_s": 29.2, "usual_change": 1.38, "biggest_change": 1.8, "change_at_repeat": 1.64, "brightness_step_at_repeat": 0.27, "frozen_frames": 0, "Mbps": 2.11, "PASS": true}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/render_long.py tin_stove 360 20261221 /tmp/work/2026-12-22-stormwood-short-tin-stove_full.flac -17
+built 1/2
+built 2/2
+done 360.0 s
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/quality_check_long.py /tmp/work/2026-12-22-stormwood-short-tin-stove_full.flac -17 360 3
+{
+  "file": "/tmp/work/2026-12-22-stormwood-short-tin-stove_full.flac",
+  "duration_s": 360.0,
+  "expected_s": 360.0,
+  "integrated_LUFS": -17.46,
+  "target_LUFS": -17.0,
+  "true_peak_dBTP": -2.0,
+  "clipped_samples": 0,
+  "loudness_jumps": 0,
+  "short_bursts": 0,
+  "repeating_join_dip_dB": null,
+  "silent_dropouts": 0,
+  "left_right_balance_dB": 0.13,
+  "stereo_correlation": 0.003,
+  "loudness_spread_dB": 0.69,
+  "PASS": true
+}
++ ffmpeg -y -loglevel error -ss 90 -t 24 -i /tmp/work/2026-12-22-stormwood-short-tin-stove_full.flac -af afade=t=in:d=1,afade=t=out:st=22:d=2 -c:a flac /tmp/work/2026-12-22-stormwood-short-tin-stove.flac
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/app_overlay.py /tmp/work/2026-12-22-stormwood-short-tin-stove_app.png Free app: Sleep Properly on Google Play (Android)
++ ffmpeg -y -loglevel error -stream_loop -1 -i /tmp/work/2026-12-22-stormwood-short-tin-stove_footage.mp4 -loop 1 -i /tmp/work/2026-12-22-stormwood-short-tin-stove_app.png -i /tmp/work/2026-12-22-stormwood-short-tin-stove.flac -filter_complex [0:v]scale=-2:1920,crop=1080:1920:x=(iw-1080)*0.35,fps=30,format=yuv420p[b];[1:v]format=rgba,fade=t=in:st=16:d=1.5:alpha=1[o];[b][o]overlay=0:0:shortest=1,format=yuv420p[v] -map [v] -map 2:a -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 256k -ar 48000 -t 24 -movflags +faststart /tmp/work/2026-12-22-stormwood-short-tin-stove.mp4
++ ffmpeg -y -loglevel error -i /tmp/work/2026-12-22-stormwood-short-tin-stove_footage.mp4 -frames:v 1 -vf scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720 -q:v 3 /tmp/work/2026-12-22-stormwood-short-tin-stove.jpg
+DRY RUN ok - nothing uploaded /tmp/work/2026-12-22-stormwood-short-tin-stove.mp4 10 MB
+exit 0
+h264,1080,1920,30/1,24.000000,3188371
+aac,0/0,24.000000,269075

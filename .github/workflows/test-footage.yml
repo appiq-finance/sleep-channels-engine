@@ -1,0 +1,33 @@
+name: Test build of waiting videos (never uploads)
+on:
+  push:
+    paths: ["checks/footage-request.txt"]
+permissions:
+  contents: write
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v4
+        with: { ref: main }
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.11" }
+      - run: |
+          sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
+          pip install -q numpy scipy soundfile pyloudnorm google-api-python-client google-auth pillow opencv-python-headless
+      - name: Build each waiting video without uploading (long videos - 10 minutes only)
+        env: { DRY_RUN: "1", WORK: /tmp/work }
+        run: |
+          mkdir -p checks/footage; rm -f checks/footage/*
+          for f in $(cat checks/footage-request.txt | grep json); do
+            n=$(basename "$f" .json)
+            python pipeline/run_one.py "$f" > "checks/footage/$n.log" 2>&1; echo "exit $?" >> "checks/footage/$n.log"
+            [ -f "/tmp/work/$n.mp4" ] || continue
+            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,bit_rate -of csv=p=0 "/tmp/work/$n.mp4" >> "checks/footage/$n.log"
+            ffmpeg -v error -y -ss 20 -i "/tmp/work/$n.mp4" -vf "fps=1/8,scale=-2:400,tile=3x1" -frames:v 1 "checks/footage/$n-check.jpg"
+            [ -f "/tmp/work/${n}_thumb.jpg" ] && cp "/tmp/work/$n.jpg" "checks/footage/$n-thumbnail.jpg"
+          done
+          git config user.name "sleep-channels-bot"; git config user.email "bot@users.noreply.github.com"
+          git add checks; git commit -qm "Footage test result"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done

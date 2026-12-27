@@ -30,6 +30,9 @@ def main():
     audio, video, thumb = f"{work}/{name}.flac", f"{work}/{name}.mp4", f"{work}/{name}.jpg"
     short = bool(job.get("short"))          # Shorts: 45 s vertical teaser that opens with the exact sound of its long video
     secs = int(job["seconds"]) if short else int(job["hours"] * 3600)
+    dry = os.environ.get("DRY_RUN") == "1"  # test build: everything except signing in and uploading
+    if dry and not short: secs = 600
+    if dry: job["description"] = __import__("re").sub(r"\{\{LINK:[^}]*\}\}", "https://youtu.be/TEST", job["description"])
     # 0 sign in, confirm the channel, and prove YouTube accepts the title/description (5 s private test, deleted)
     from google.oauth2.credentials import Credentials
     from googleapiclient.discovery import build
@@ -42,10 +45,10 @@ def main():
         return build("youtube", "v3", credentials=creds, cache_discovery=False)
     if os.path.exists(f"{ROOT}/PAUSE_UPLOADS") or os.path.exists(f"{ROOT}/PAUSE_UPLOADS_{job['channel']}"):
         print(f"uploads are paused for {job['channel']} - nothing uploaded"); return
-    yt = connect()
-    mine = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
-    assert mine == chan_id, f"wrong channel: {mine}"
-    if os.path.exists(f"{ROOT}/done/{name}.json") or already_uploaded(yt, chan_id, job["title"]):
+    if not dry: yt = connect()
+    if not dry: mine = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
+    if not dry: assert mine == chan_id, f"wrong channel: {mine}"
+    if not dry and (os.path.exists(f"{ROOT}/done/{name}.json") or already_uploaded(yt, chan_id, job["title"])):
         print("already published - skipping (no duplicate upload)"); return
     status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     when = datetime.datetime.fromisoformat(job["publish_at"].replace("Z", "+00:00"))
@@ -66,13 +69,19 @@ def main():
     assert len(sn["description"].encode()) <= 5000 and not any(c in sn["description"] for c in "<>"), "description not allowed"
     assert sum(len(t) + (2 if " " in t else 0) for t in sn["tags"]) + len(sn["tags"]) <= 500, "tags too long"
     # the picture in the video must be a clean scene: title cards have wording that a vertical Short cuts off (16 Dec)
-    pic = os.path.basename(job["image"]).rsplit(".", 1)[0]
-    assert pic.startswith(("scene_", "vt_scene_")) or pic.endswith("_clean"), \
+    footage = job.get("footage")   # real filmed scene (config/footage.json); used instead of a still picture
+    if not footage:
+      pic = os.path.basename(job["image"]).rsplit(".", 1)[0]
+      assert pic.startswith(("scene_", "vt_scene_")) or pic.endswith("_clean"), \
         f"{job['image']} is not a clean scene picture (wording belongs on the thumbnail only)"
     print("metadata ok", flush=True)
     # 1 image (kept in the repo once fetched)
-    img = os.path.join(ROOT, job["image"])
-    if not os.path.exists(img):
+    img = None if footage else os.path.join(ROOT, job["image"])
+    if footage:
+        clip = f"{work}/{name}_footage.mp4"
+        sh(sys.executable, f"{ROOT}/tools/footage.py", footage, clip)   # stops here if unlicensed or the repeat is visible
+        assert json.load(open(f"{ROOT}/config/footage.json"))[footage]["credit"] in job["description"], "film credit missing"
+    elif not os.path.exists(img):
         os.makedirs(os.path.dirname(img), exist_ok=True)
         urllib.request.urlretrieve(job["image_url"], img)
     # 2 sound + 3 Audio Quality Engineer (exit code 1 stops everything here)
@@ -93,9 +102,9 @@ def main():
         app = bool(job.get("app_text"))
         cx = float(job.get("crop_x", 0.5))   # which part of the wide picture the vertical frame shows (0 left, 1 right)
         assert 0 <= cx <= 1, "crop_x must be between 0 and 1"
-        if job.get("animate"):
-            loop = f"{work}/{name}_loop.mp4"
-            sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
+        if footage or job.get("animate"):
+            loop = clip if footage else f"{work}/{name}_loop.mp4"
+            if not footage: sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
             vin = ["-stream_loop", "-1", "-i", loop]
             base = f"[0:v]scale=-2:1920,crop=1080:1920:x=(iw-1080)*{cx},fps=30,format=yuv420p[b];"
         else:
@@ -109,9 +118,9 @@ def main():
            "-c:v", "libx264", "-preset", "medium", "-crf", "20", "-c:a", "aac", "-b:a", "256k", "-ar", "48000",
            "-t", secs, "-movflags", "+faststart", video)
     else:
-        if job.get("animate"):   # seamless 20 s animated loop of the scene, repeated for the full length without re-encoding
-            loop = f"{work}/{name}_loop.mp4"
-            sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
+        if footage or job.get("animate"):   # seamless loop of the scene, repeated for the full length without re-encoding
+            loop = clip if footage else f"{work}/{name}_loop.mp4"
+            if not footage: sh(sys.executable, f"{ROOT}/tools/animate.py", img, loop, job["animate"], 20)
             sh("ffmpeg", "-y", "-loglevel", "error", "-stream_loop", "-1", "-i", loop, "-i", audio, "-map", "0:v", "-map", "1:a",
                "-c:v", "copy", "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)
         else:
@@ -119,7 +128,12 @@ def main():
            "-vf", "scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,format=yuv420p",
            "-c:v", "libx264", "-preset", "ultrafast", "-tune", "stillimage", "-crf", "20", "-g", "10",
            "-c:a", "aac", "-b:a", "384k", "-ar", "48000", "-t", secs, "-movflags", "+faststart", video)
-    sh("ffmpeg", "-y", "-loglevel", "error", "-i", os.path.join(ROOT, job.get("thumb", job["image"])), "-vf",
+    if footage and not short:   # thumbnail from a real frame of the same film: [layout, line 1, line 2, small line]
+        frame = f"{work}/{name}_frame.png"
+        sh("ffmpeg", "-y", "-loglevel", "error", "-ss", 5, "-i", clip, "-frames:v", 1, frame)
+        sh(sys.executable, f"{ROOT}/tools/thumb_stormwood.py", frame, f"{work}/{name}_thumb.jpg", *job["thumb_text"])
+    cover = clip if footage and short else f"{work}/{name}_thumb.jpg" if footage else os.path.join(ROOT, job.get("thumb", job["image"]))
+    sh("ffmpeg", "-y", "-loglevel", "error", "-i", cover, "-frames:v", 1, "-vf",
        "scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720", "-q:v", "3", thumb)
     # 5 accuracy check: real length of the finished video must match the title's promise
     dur = float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration",
@@ -130,6 +144,8 @@ def main():
     else:
         assert f"{job['hours']:g} Hour" in job["title"], "title length does not match the video"
     assert len(job["title"]) <= 100
+    if dry:
+        print("DRY RUN ok - nothing uploaded", video, round(os.path.getsize(video) / 1e6), "MB"); return
     # 6 upload (checked again: another run may have uploaded it while this one was rendering)
     for attempt in range(4):
         try:

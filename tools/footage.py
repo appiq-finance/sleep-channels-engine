@@ -20,10 +20,11 @@ def main():
     row = log.get(s["clip_id"])
     if not row or not row["status"].startswith("approved") or not row["licence"]:
         sys.exit(f"clip {s['clip_id']} has no approved entry in assets/footage-licences.csv")
-    raw, x = out + ".raw.mp4", s["join"]; d = s["end"] - s["start"]
+    raw, x = out + ".raw.mp4", s["join"]
+    speed = s.get("speed", 1); d = round((s["end"] - s["start"]) / speed, 3)   # 24 fps clips play at 25 fps, so no frame is shown twice
     run("curl", "-fsSL", "--retry", 3, "-o", raw, s["url"])
-    run("ffmpeg", "-y", "-loglevel", "error", "-ss", s["start"], "-t", d, "-i", raw, "-filter_complex",
-        f"[0:v]fps={FPS},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,{s['grade']},format=yuv420p,split[a][b];"
+    run("ffmpeg", "-y", "-loglevel", "error", "-ss", s["start"], "-t", s["end"] - s["start"], "-i", raw, "-filter_complex",
+        f"[0:v]setpts=PTS/{speed},fps={FPS},scale=1920:1080:force_original_aspect_ratio=increase,crop=1920:1080,{s['grade']},format=yuv420p,split[a][b];"
         f"[a]trim=start={x}:end={d},setpts=PTS-STARTPTS[m];[b]trim=end={x},setpts=PTS-STARTPTS[h];"
         f"[m][h]xfade=transition=fade:duration={x}:offset={d - 2 * x:.3f},format=yuv420p[v]",
         "-map", "[v]", "-an", "-r", FPS, "-c:v", "libx264", "-preset", "slow", "-crf", 23, "-maxrate", "4M", "-bufsize", "8M",

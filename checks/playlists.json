@@ -1,26 +1,34 @@
 {
- "checked_at": "2026-12-28T19:08:28.838514+00:00",
+ "checked_at": "2026-12-28T22:19:11.637096+00:00",
  "stormwood": [
   {
    "title": "Rain on a Cabin Roof - Sleep Sounds All Night (8 Hours)",
    "id": "PLXrvk_JmA6Z4",
    "url": "https://www.youtube.com/playlist?list=PLXrvk_JmA6Z4",
-   "videos": 4,
-   "added_now": []
+   "videos": 5,
+   "added_now": [
+    "VfKpMOYoy8A"
+   ]
   },
   {
    "title": "Crackling Fireplace & Woodstove Sounds for Sleep",
    "id": "PLBEyXv0IKeZs",
    "url": "https://www.youtube.com/playlist?list=PLBEyXv0IKeZs",
-   "videos": 5,
-   "added_now": []
+   "videos": 7,
+   "added_now": [
+    "vHQGC5OSY8U",
+    "VfKpMOYoy8A"
+   ]
   },
   {
    "title": "Winter Storm Cabin - Blizzard, Sleet & Snow Sounds for Sleep",
    "id": "PLDuSvWpMLtyI",
    "url": "https://www.youtube.com/playlist?list=PLDuSvWpMLtyI",
-   "videos": 3,
-   "added_now": []
+   "videos": 5,
+   "added_now": [
+    "6_5mfGAG3iM",
+    "vHQGC5OSY8U"
+   ]
   },
   {
    "title": "Stay Asleep All Night - 8 Hour Cabin Storm Sounds",
@@ -28,6 +36,40 @@
    "url": "https://www.youtube.com/playlist?list=PLT2Zd237j_c0",
    "videos": 11,
    "added_now": []
+  }
+ ],
+ "valley": [
+  {
+   "title": "Rain & Thunderstorm Sounds for Sleeping - 8 Hours, Outdoors",
+   "id": "PLa2Ml4e2dmU8",
+   "url": "https://www.youtube.com/playlist?list=PLa2Ml4e2dmU8",
+   "videos": 2,
+   "added_now": [
+    "yJAxaDYdIcU",
+    "7sDG0IYdwyc"
+   ]
+  },
+  {
+   "title": "Water & Night Sounds for Sleeping - Waterfalls, Ponds, Crickets",
+   "id": "PLaBoZ6PPjOPg",
+   "url": "https://www.youtube.com/playlist?list=PLaBoZ6PPjOPg",
+   "videos": 2,
+   "added_now": [
+    "iF17T6fH5cU",
+    "ejO-jqyV_p0"
+   ]
+  },
+  {
+   "title": "Stay Asleep All Night - 8 Hour Nature Sounds",
+   "id": "PLC-yh4z14jUc",
+   "url": "https://www.youtube.com/playlist?list=PLC-yh4z14jUc",
+   "videos": 4,
+   "added_now": [
+    "iF17T6fH5cU",
+    "ejO-jqyV_p0",
+    "yJAxaDYdIcU",
+    "7sDG0IYdwyc"
+   ]
   }
  ]
 }

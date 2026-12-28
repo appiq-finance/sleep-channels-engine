@@ -1,6 +1,3 @@
-2026-12-28T22:18:52Z
-release/stormwood/2027-01-03-stormwood-tin-storm.json
-release/stormwood/2027-01-06-stormwood-snowed-in.json
-release/stormwood/2027-01-02-stormwood-short-log-roof-clean.json
-release/stormwood/2027-01-05-stormwood-short-tin-storm.json
-release/stormwood/2027-01-08-stormwood-short-snowed-in.json
+2026-12-28T22:38:04Z
+staging/2026-12-30-valley-short-waterfall.json
+staging/2027-01-02-valley-short-evening-lake.json

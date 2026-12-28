@@ -4,5 +4,7 @@
  "rain": {"clip_id": "15598348", "credit": "Jari Lobo", "url": "https://videos.pexels.com/video-files/15598348/15598348-hd_1920_1080_30fps.mp4", "start": 0, "end": 21.2, "join": 2.4, "grade": "eq=brightness='-0.0314*t/21':eval=frame,eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.05:bh=0.03"},
  "snow": {"clip_id": "6435127", "credit": "Ruslan Sikunov", "url": "https://videos.pexels.com/video-files/6435127/6435127-hd_1920_1080_30fps.mp4", "start": 0, "end": 20.8, "join": 2.0, "grade": "eq=gamma=0.62:saturation=0.75,colorbalance=bm=0.08:bh=0.06"},
  "storm_roof": {"clip_id": "26746388", "credit": "Sai zainalin ZN", "url": "https://videos.pexels.com/video-files/26746388/11999462_1920_1080_25fps.mp4", "start": 0, "end": 24.4, "join": 1.6, "grade": "eq=gamma=0.85"},
- "snow_woods": {"clip_id": "7141985", "credit": "Egidijus Bielskis", "url": "https://videos.pexels.com/video-files/7141985/7141985-hd_1920_1080_30fps.mp4", "start": 0, "end": 25.6, "join": 2.0, "grade": "eq=gamma=0.6:saturation=0.75,colorbalance=bm=0.08:bh=0.06"}
+ "snow_woods": {"clip_id": "7141985", "credit": "Egidijus Bielskis", "url": "https://videos.pexels.com/video-files/7141985/7141985-hd_1920_1080_30fps.mp4", "start": 0, "end": 25.6, "join": 2.0, "grade": "eq=gamma=0.6:saturation=0.75,colorbalance=bm=0.08:bh=0.06"},
+ "waterfall": {"clip_id": "7368103", "credit": "Karl Solano", "url": "https://videos.pexels.com/video-files/7368103/7368103-hd_1920_1080_24fps.mp4", "start": 1.2, "end": 25.2, "join": 1.6, "grade": "eq=gamma=0.7:saturation=0.8,colorbalance=bm=0.06"},
+ "evening_lake": {"clip_id": "31854823", "credit": "Damir K", "url": "https://videos.pexels.com/video-files/31854823/13570103_1920_1080_25fps.mp4", "start": 2.4, "end": 31.2, "join": 2.0, "grade": "eq=gamma=0.8"}
 }

@@ -1,0 +1,14 @@
+{
+ "channel": "stormwood",
+ "short": true,
+ "seconds": 24,
+ "recipe": "tin_storm",
+ "seed": 20270102,
+ "publish_at": "auto",
+ "title": "Would You Sleep Through This Storm? Heavy Rain on a Tin Roof & Thunder #Shorts",
+ "description": "A storm sitting right over the cabin roof. No music.\nFull 8-hour version for sleep: {{LINK:2027-01-03-stormwood-tin-storm}}\n\nStormwood Cabin - Storms outside. Warmth inside.\nSounds are original, created with AI tools and edited by Stormwood Cabin. Real filmed scene: Sai zainalin ZN on Pexels.\n\n#Shorts #tinroofrain #thunderstorm #sleepsounds",
+ "footage": "storm_roof",
+ "crop_x": 0.5,
+ "app_text": true,
+ "test": "question title vs plain search title"
+}

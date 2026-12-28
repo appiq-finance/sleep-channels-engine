@@ -11,6 +11,7 @@ for ch, lists in cfg.items():
     for f in sorted(glob.glob(f"done/*-{ch}-*.json")):
         name = os.path.basename(f)[:-5]
         if "-short-" in name: continue
+        if ch == "valley" and name < "2026-12": continue   # the five November uploads no longer exist on YouTube
         m = re.search(r"youtu\.be/([\w-]{11})", json.load(open(f)).get("url", ""))
         if m: done.append((name, m.group(1)))
     cr = Credentials(None, refresh_token=os.environ["T_" + ch], token_uri="https://oauth2.googleapis.com/token",

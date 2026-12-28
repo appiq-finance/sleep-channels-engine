@@ -1,0 +1,33 @@
+metadata ok
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage.py snow_woods /tmp/work/2027-01-06-stormwood-snowed-in_footage.mp4
+FOOTAGE {"scene": "snow_woods", "clip_id": "7141985", "loop_s": 23.6, "want_s": 23.6, "usual_change": 0.93, "biggest_change": 3.62, "change_at_repeat": 2.75, "brightness_step_at_repeat": 0.47, "frozen_frames": 0, "Mbps": 4.1, "PASS": true}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/render_long.py snowed_in 600 20270107 /tmp/work/2027-01-06-stormwood-snowed-in.flac -17
+built 1/2
+built 2/2
+done 600.0 s
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/quality_check_long.py /tmp/work/2027-01-06-stormwood-snowed-in.flac -17 600 3
+{
+  "file": "/tmp/work/2027-01-06-stormwood-snowed-in.flac",
+  "duration_s": 600.0,
+  "expected_s": 600.0,
+  "integrated_LUFS": -17.13,
+  "target_LUFS": -17.0,
+  "true_peak_dBTP": -2.0,
+  "clipped_samples": 0,
+  "loudness_jumps": 0,
+  "short_bursts": 0,
+  "repeating_join_dip_dB": null,
+  "silent_dropouts": 0,
+  "left_right_balance_dB": 0.04,
+  "stereo_correlation": 0.053,
+  "loudness_spread_dB": 2.72,
+  "PASS": true
+}
++ ffmpeg -y -loglevel error -stream_loop -1 -i /tmp/work/2027-01-06-stormwood-snowed-in_footage.mp4 -i /tmp/work/2027-01-06-stormwood-snowed-in.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 384k -ar 48000 -t 600 -movflags +faststart /tmp/work/2027-01-06-stormwood-snowed-in.mp4
++ ffmpeg -y -loglevel error -ss 5 -i /tmp/work/2027-01-06-stormwood-snowed-in_footage.mp4 -frames:v 1 /tmp/work/2027-01-06-stormwood-snowed-in_frame.png
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/thumb_stormwood.py /tmp/work/2027-01-06-stormwood-snowed-in_frame.png /tmp/work/2027-01-06-stormwood-snowed-in_thumb.jpg top SNOWED IN FIRE & SNOWFALL 8 hours · No music
++ ffmpeg -y -loglevel error -i /tmp/work/2027-01-06-stormwood-snowed-in_thumb.jpg -frames:v 1 -vf scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720 -q:v 3 /tmp/work/2027-01-06-stormwood-snowed-in.jpg
+DRY RUN ok - nothing uploaded /tmp/work/2027-01-06-stormwood-snowed-in.mp4 340 MB
+exit 0
+h264,1920,1080,25/1,600.080000,4101847
+aac,0/0,600.000000,430276

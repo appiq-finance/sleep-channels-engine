@@ -5,35 +5,43 @@ on:
 permissions:
   contents: write
 jobs:
-  test:
+  plan:
     runs-on: ubuntu-latest
-    timeout-minutes: 120
+    outputs: { jobs: "${{ steps.p.outputs.jobs }}" }
     steps:
       - uses: actions/checkout@v4
-        with: { ref: main }
+      - id: p
+        run: echo "jobs=$(grep json checks/footage-request.txt | python3 -c 'import sys,json;print(json.dumps(sys.stdin.read().split()))')" >> "$GITHUB_OUTPUT"
+  test:                    # one machine per video, all at the same time
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix: { job: "${{ fromJson(needs.plan.outputs.jobs) }}" }
+    steps:
+      - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with: { python-version: "3.11" }
       - run: |
           sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg libsndfile1
           pip install -q numpy scipy soundfile pyloudnorm google-api-python-client google-auth pillow opencv-python-headless
-      - name: Build each waiting video without uploading (long videos - 10 minutes only)
-        env: { DRY_RUN: "1", WORK: /tmp/work }
+      - name: Build without uploading (long videos - 10 minutes only)
+        env: { DRY_RUN: "1", WORK: /tmp/work, F: "${{ matrix.job }}" }
         run: |
           set +e
-          mkdir -p checks/footage; rm -f checks/footage/*
-          for f in $(cat checks/footage-request.txt | grep json); do
-            n=$(basename "$f" .json)
-            python pipeline/run_one.py "$f" > "checks/footage/$n.log" 2>&1; echo "exit $?" >> "checks/footage/$n.log"
-            [ -f "/tmp/work/$n.mp4" ] || continue
-            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,bit_rate -of csv=p=0 "/tmp/work/$n.mp4" >> "checks/footage/$n.log"
-            ffmpeg -v error -y -ss 20 -i "/tmp/work/$n.mp4" -vf "fps=1/8,scale=-2:400,tile=3x1" -frames:v 1 "checks/footage/$n-check.jpg"
-            [ -f "/tmp/work/${n}_thumb.jpg" ] && cp "/tmp/work/$n.jpg" "checks/footage/$n-thumbnail.jpg"
-          done
+          mkdir -p checks/footage; n=$(basename "$F" .json); L="checks/footage/$n.log"
+          timeout 2400 python pipeline/run_one.py "$F" > "$L" 2>&1; echo "exit $?" >> "$L"
           git config user.name "sleep-channels-bot"; git config user.email "bot@users.noreply.github.com"
-          if grep -q PREVIEW checks/footage-request.txt; then   # small previews of the finished videos on a temporary branch, so they can be shown to Lucinda
-            mkdir -p /tmp/pv; for v in $(ls /tmp/work/*.mp4 | grep -v footage); do ffmpeg -v error -y -i "$v" -t 30 -vf "scale=-2:'min(960,ih)'" -c:v libx264 -preset medium -crf 25 -c:a aac -b:a 160k -movflags +faststart "/tmp/pv/$(basename "$v")"; done
-            (cd /tmp/pv && git init -q -b preview && git config user.name bot && git config user.email bot@users.noreply.github.com && git add . && git commit -qm preview && AUTH=$(cd "$GITHUB_WORKSPACE" && git config --get http.https://github.com/.extraheader) && git -c http.extraheader="$AUTH" push -qf https://github.com/$GITHUB_REPOSITORY preview)
+          if [ -f "/tmp/work/$n.mp4" ]; then
+            ffprobe -v error -show_entries stream=codec_name,width,height,avg_frame_rate,duration,bit_rate -of csv=p=0 "/tmp/work/$n.mp4" >> "$L"
+            ffmpeg -v error -y -i "/tmp/work/$n.mp4" -vf "fps=1/6,scale=-2:400,tile=4x1" -frames:v 1 "checks/footage/$n-check.jpg"
+            [ -f "/tmp/work/${n}_thumb.jpg" ] && cp "/tmp/work/$n.jpg" "checks/footage/$n-thumbnail.jpg"
+            if grep -q PREVIEW checks/footage-request.txt; then   # small preview on a temporary branch, so it can be shown to Lucinda
+              ffmpeg -v error -y -i "/tmp/work/$n.mp4" -t 30 -vf "scale=-2:960" -c:v libx264 -preset medium -crf 25 -c:a aac -b:a 160k -movflags +faststart /tmp/p.mp4
+              b=$(git hash-object -w /tmp/p.mp4); t=$(printf "100644 blob $b\t$n.mp4\n" | git mktree); c=$(git commit-tree $t -m preview); git push -qf origin "$c:refs/heads/preview-$n"
+            fi
           fi
-          git add checks; git commit -qm "Footage test result"
-          tail -n 25 checks/footage/*.log
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin main && break; sleep 5; done
+          tail -n 25 "$L"
+          git add checks; git commit -qm "Test result: $n"
+          for i in 1 2 3 4 5 6 7 8; do git pull -q --rebase origin main && git push -q origin main && break; sleep $((RANDOM % 8 + 2)); done

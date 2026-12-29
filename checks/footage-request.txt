@@ -1,5 +1,3 @@
-2026-12-29T12:54:57Z PREVIEW
-release/stormwood/2026-12-31-stormwood-blizzard-hearth.json
+2026-12-29T13:00:36Z PREVIEW
 release/stormwood/2027-01-01-stormwood-short-blizzard-hearth.json
-release/stormwood/2027-01-06-stormwood-snowed-in.json
 release/stormwood/2027-01-08-stormwood-short-snowed-in.json

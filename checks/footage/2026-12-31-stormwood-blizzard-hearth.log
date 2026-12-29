@@ -1,18 +1,35 @@
 metadata ok
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py snow fire 120 120 8 /tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4
-FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.89, "biggest_change": 7.35, "change_at_repeat": 5.74, "brightness_step_at_repeat": -0.07, "frozen_frames": 0, "Mbps": 4.14, "PASS": true}
+FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.88, "biggest_change": 7.36, "change_at_repeat": 5.84, "brightness_step_at_repeat": -0.09, "frozen_frames": 0, "Mbps": 4.16, "PASS": true}
 FOOTAGE {"scene": "fire", "clip_id": "26583810", "loop_s": 54.4, "want_s": 54.4, "usual_change": 1.79, "biggest_change": 3.61, "change_at_repeat": 1.91, "brightness_step_at_repeat": 0.0, "frozen_frames": 0, "Mbps": 3.08, "PASS": true}
-MIX {"mix": ["snow", "fire"], "loop_s": 224.0, "want_s": 224.0, "biggest_change": 7.47, "change_at_repeat": 6.82, "brightness_step_at_repeat": 0.91, "biggest_brightness_step": 2.68, "frozen_frames": 0, "PASS": false}
-Traceback (most recent call last):
-  File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 188, in <module>
-    main()
-  File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 90, in main
-    if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (120, 120, 8)), clip)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 24, in sh
-    print("+", " ".join(map(str, a)), flush=True); subprocess.run(list(map(str, a)), check=True)
-                                                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
-    raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py', 'snow', 'fire', '120', '120', '8', '/tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4']' returned non-zero exit status 1.
-exit 1
+MIX {"mix": ["snow", "fire"], "loop_s": 224.0, "want_s": 224.0, "biggest_change": 7.48, "change_at_repeat": 7.06, "brightness_step_at_repeat": 0.86, "biggest_brightness_step": 2.67, "natural_flicker": 2.67, "frozen_frames": 0, "PASS": true}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/render_long.py blizzard_hearth 600 20270104 /tmp/work/2026-12-31-stormwood-blizzard-hearth.flac -17
+built 1/2
+built 2/2
+done 600.0 s
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/quality_check_long.py /tmp/work/2026-12-31-stormwood-blizzard-hearth.flac -17 600 3
+{
+  "file": "/tmp/work/2026-12-31-stormwood-blizzard-hearth.flac",
+  "duration_s": 600.0,
+  "expected_s": 600.0,
+  "integrated_LUFS": -17.09,
+  "target_LUFS": -17.0,
+  "true_peak_dBTP": -2.63,
+  "clipped_samples": 0,
+  "loudness_jumps": 0,
+  "short_bursts": 0,
+  "repeating_join_dip_dB": null,
+  "silent_dropouts": 0,
+  "left_right_balance_dB": -0.0,
+  "stereo_correlation": 0.004,
+  "loudness_spread_dB": 3.8,
+  "PASS": true
+}
++ ffmpeg -y -loglevel error -stream_loop -1 -i /tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4 -i /tmp/work/2026-12-31-stormwood-blizzard-hearth.flac -map 0:v -map 1:a -c:v copy -c:a aac -b:a 384k -ar 48000 -t 600 -movflags +faststart /tmp/work/2026-12-31-stormwood-blizzard-hearth.mp4
++ ffmpeg -y -loglevel error -ss 5 -i /tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4 -frames:v 1 /tmp/work/2026-12-31-stormwood-blizzard-hearth_frame.png
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/thumb_stormwood.py /tmp/work/2026-12-31-stormwood-blizzard-hearth_frame.png /tmp/work/2026-12-31-stormwood-blizzard-hearth_thumb.jpg left BLIZZARD & FIRE DEEP SNOWSTORM 8 hours · No music
++ ffmpeg -y -loglevel error -i /tmp/work/2026-12-31-stormwood-blizzard-hearth_thumb.jpg -frames:v 1 -vf scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720 -q:v 3 /tmp/work/2026-12-31-stormwood-blizzard-hearth.jpg
+DRY RUN ok - nothing uploaded /tmp/work/2026-12-31-stormwood-blizzard-hearth.mp4 313 MB
+exit 0
+h264,1920,1080,25/1,600.080000,3771847
+aac,0/0,600.000000,389875

@@ -94,9 +94,10 @@ def main():
     # 2 sound + 3 Audio Quality Engineer (exit code 1 stops everything here)
     if short:   # render 6 min with the long video's recipe and seed, quality-check it, keep a clean middle stretch
         full = f"{work}/{name}_full.flac"
+        assert 30 <= int(job.get("clip_from", 90)) <= 330 - secs, "clip_from must be a clean middle stretch"   # another Short of the same video uses another stretch
         sh(sys.executable, f"{ROOT}/engine/render_long.py", job["recipe"], 360, job["seed"], full, job.get("lufs", -17))
         sh(sys.executable, f"{ROOT}/engine/quality_check_long.py", full, job.get("lufs", -17), 360, 6 if job["recipe"] in DYNAMIC else 3)
-        sh("ffmpeg", "-y", "-loglevel", "error", "-ss", 90, "-t", secs, "-i", full,
+        sh("ffmpeg", "-y", "-loglevel", "error", "-ss", int(job.get("clip_from", 90)), "-t", secs, "-i", full,
            "-af", f"afade=t=in:d=1,afade=t=out:st={secs - 2}:d=2", "-c:a", "flac", audio)
     else:
         sh(sys.executable, f"{ROOT}/engine/render_long.py", job["recipe"], secs, job["seed"], audio, job.get("lufs", -17))

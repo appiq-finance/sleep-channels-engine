@@ -18,7 +18,8 @@ def main():
     s = json.load(open(f"{ROOT}/config/footage.json"))[scene]
     log = {r["clip_id"]: r for r in csv.DictReader(open(f"{ROOT}/assets/footage-licences.csv"))}
     row = log.get(s["clip_id"])
-    if not row or not row["status"].startswith("approved") or not row["licence"]:
+    ok = ("approved", "sample") if os.environ.get("DRY_RUN") == "1" else ("approved",)   # test builds never upload, so Lucinda can preview a sample
+    if not row or not row["status"].startswith(ok) or not row["licence"]:
         sys.exit(f"clip {s['clip_id']} has no approved entry in assets/footage-licences.csv")
     raw, x = out + ".raw.mp4", s["join"]
     speed = s.get("speed", 1); d = round((s["end"] - s["start"]) / speed, 3)   # 24 fps clips play at 25 fps, so no frame is shown twice

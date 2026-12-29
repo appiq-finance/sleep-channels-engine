@@ -86,8 +86,10 @@ def main():
     img = None if footage else os.path.join(ROOT, job["image"])
     if footage:
         clip = f"{work}/{name}_footage.mp4"
-        sh(sys.executable, f"{ROOT}/tools/footage.py", footage, clip)   # stops here if unlicensed or the repeat is visible
-        assert json.load(open(f"{ROOT}/config/footage.json"))[footage]["credit"] in job["description"], "film credit missing"
+        scenes = footage.split("+")          # "snow+fire" = both filmed scenes, dissolving slowly into each other
+        if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (45, 45, 4)), clip)
+        else: sh(sys.executable, f"{ROOT}/tools/footage.py", footage, clip)   # stops here if unlicensed or the repeat is visible
+        for sc in scenes: assert json.load(open(f"{ROOT}/config/footage.json"))[sc]["credit"] in job["description"], "film credit missing"
     elif not os.path.exists(img):
         os.makedirs(os.path.dirname(img), exist_ok=True)
         urllib.request.urlretrieve(job["image_url"], img)

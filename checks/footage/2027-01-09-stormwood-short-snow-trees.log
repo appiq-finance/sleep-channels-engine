@@ -1,0 +1,33 @@
+metadata ok
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage.py snow_trees /tmp/work/2027-01-09-stormwood-short-snow-trees_footage.mp4
+FOOTAGE {"scene": "snow_trees", "clip_id": "854856", "loop_s": 13.96, "want_s": 13.96, "usual_change": 1.36, "biggest_change": 2.99, "change_at_repeat": 2.65, "brightness_step_at_repeat": 0.52, "frozen_frames": 0, "Mbps": 4.21, "PASS": true}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/render_long.py wind_snow 360 20261214 /tmp/work/2027-01-09-stormwood-short-snow-trees_full.flac -17
+built 1/2
+built 2/2
+done 360.0 s
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/quality_check_long.py /tmp/work/2027-01-09-stormwood-short-snow-trees_full.flac -17 360 6
+{
+  "file": "/tmp/work/2027-01-09-stormwood-short-snow-trees_full.flac",
+  "duration_s": 360.0,
+  "expected_s": 360.0,
+  "integrated_LUFS": -17.08,
+  "target_LUFS": -17.0,
+  "true_peak_dBTP": -2.0,
+  "clipped_samples": 0,
+  "loudness_jumps": 0,
+  "short_bursts": 0,
+  "repeating_join_dip_dB": null,
+  "silent_dropouts": 0,
+  "left_right_balance_dB": -0.01,
+  "stereo_correlation": 0.001,
+  "loudness_spread_dB": 3.95,
+  "PASS": true
+}
++ ffmpeg -y -loglevel error -ss 230 -t 24 -i /tmp/work/2027-01-09-stormwood-short-snow-trees_full.flac -af afade=t=in:d=1,afade=t=out:st=22:d=2 -c:a flac /tmp/work/2027-01-09-stormwood-short-snow-trees.flac
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/app_overlay.py /tmp/work/2027-01-09-stormwood-short-snow-trees_app.png Free app: Sleep Properly on Google Play (Android)
++ ffmpeg -y -loglevel error -stream_loop -1 -i /tmp/work/2027-01-09-stormwood-short-snow-trees_footage.mp4 -loop 1 -i /tmp/work/2027-01-09-stormwood-short-snow-trees_app.png -i /tmp/work/2027-01-09-stormwood-short-snow-trees.flac -filter_complex [0:v]scale=-2:1920,crop=1080:1920:x=(iw-1080)*0.25,fps=30,format=yuv420p[b];[1:v]format=rgba,fade=t=in:st=16:d=1.5:alpha=1[o];[b][o]overlay=0:0:shortest=1,format=yuv420p[v] -map [v] -map 2:a -c:v libx264 -preset medium -crf 20 -c:a aac -b:a 256k -ar 48000 -t 24 -movflags +faststart /tmp/work/2027-01-09-stormwood-short-snow-trees.mp4
++ ffmpeg -y -loglevel error -i /tmp/work/2027-01-09-stormwood-short-snow-trees_footage.mp4 -frames:v 1 -vf scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720 -q:v 3 /tmp/work/2027-01-09-stormwood-short-snow-trees.jpg
+DRY RUN ok - nothing uploaded /tmp/work/2027-01-09-stormwood-short-snow-trees.mp4 26 MB
+exit 0
+h264,1080,1920,30/1,24.000000,8449190
+aac,0/0,24.000000,270669

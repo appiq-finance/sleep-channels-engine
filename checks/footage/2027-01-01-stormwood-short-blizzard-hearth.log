@@ -1,14 +1,14 @@
 metadata ok
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py snow fire 14 16 2 /tmp/work/2027-01-01-stormwood-short-blizzard-hearth_footage.mp4
-FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.89, "biggest_change": 7.36, "change_at_repeat": 5.78, "brightness_step_at_repeat": -0.08, "frozen_frames": 0, "Mbps": 4.14, "PASS": true}
+FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.89, "biggest_change": 7.37, "change_at_repeat": 5.8, "brightness_step_at_repeat": -0.1, "frozen_frames": 0, "Mbps": 4.14, "PASS": true}
 FOOTAGE {"scene": "fire", "clip_id": "26583810", "loop_s": 54.4, "want_s": 54.4, "usual_change": 1.79, "biggest_change": 3.61, "change_at_repeat": 1.91, "brightness_step_at_repeat": 0.0, "frozen_frames": 0, "Mbps": 3.08, "PASS": true}
-MIX {"mix": ["snow", "fire"], "loop_s": 26.0, "want_s": 26.0, "biggest_change": 7.04, "change_at_repeat": 6.63, "brightness_step_at_repeat": 7.16, "frozen_frames": 0, "PASS": false}
+MIX {"mix": ["snow", "fire"], "loop_s": 26.0, "want_s": 26.0, "biggest_change": 7.05, "change_at_repeat": 6.66, "brightness_step_at_repeat": 1.39, "biggest_brightness_step": 3.32, "frozen_frames": 0, "PASS": false}
 Traceback (most recent call last):
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 188, in <module>
     main()
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 90, in main
-    if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (45, 45, 4)), clip)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (120, 120, 8)), clip)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 24, in sh
     print("+", " ".join(map(str, a)), flush=True); subprocess.run(list(map(str, a)), check=True)
                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^

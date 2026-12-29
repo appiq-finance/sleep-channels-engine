@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T10:57:36.444722Z",
+ "checked_at": "2026-12-29T14:47:30.985228Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -17,6 +17,11 @@
     "videoCount": "18"
    },
    "uploads_seen": [
+    {
+     "id": "9zgC9IJFld8",
+     "title": "Rain on a Tin Roof & Crackling Woodstove - Cabin Sleep Sounds #Shorts",
+     "privacy": "private"
+    },
     {
      "id": "VfKpMOYoy8A",
      "title": "Rain on a Tin Roof & Crackling Woodstove for Sleeping - Hunting Cabin, No Thunder | 8 Hours",
@@ -135,6 +140,11 @@
     "videoCount": "4"
    },
    "uploads_seen": [
+    {
+     "id": "zsjK2jyypA8",
+     "title": "Waterfall Sounds for Sleep - Steady Falling Water, No Music #Shorts",
+     "privacy": "private"
+    },
     {
      "id": "7sDG0IYdwyc",
      "title": "Thunderstorm Sounds for Sleeping - Australian Summer Storm | 8 Hours",
@@ -265,7 +275,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "3",
+    "viewCount": "2",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -331,7 +341,7 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "1098",
+    "viewCount": "1099",
     "likeCount": "14",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -426,6 +436,29 @@
     "commentCount": "0"
    }
   },
+  "9zgC9IJFld8": {
+   "channel": "stormwood",
+   "title": "Rain on a Tin Roof & Crackling Woodstove - Cabin Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-29T18:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT25S",
+   "statistics": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
   "quNAFtRLMHw": {
    "channel": "stormwood",
    "title": "Crackling Fireplace for Sleep - Cozy Cabin, No Music #Shorts",
@@ -463,7 +496,7 @@
    "processing": "succeeded",
    "duration": "PT46S",
    "statistics": {
-    "viewCount": "339",
+    "viewCount": "340",
     "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -529,7 +562,7 @@
    "processing": "succeeded",
    "duration": "PT46S",
    "statistics": {
-    "viewCount": "16",
+    "viewCount": "17",
     "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -723,6 +756,29 @@
   "-Bs_BrNaMI8": {
    "channel": "valley",
    "found": false
+  },
+  "zsjK2jyypA8": {
+   "channel": "valley",
+   "title": "Waterfall Sounds for Sleep - Steady Falling Water, No Music #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-29T18:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT25S",
+   "statistics": {
+    "viewCount": "0",
+    "likeCount": "0",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
   },
   "G1IuSUfRFR4": {
    "channel": "valley",

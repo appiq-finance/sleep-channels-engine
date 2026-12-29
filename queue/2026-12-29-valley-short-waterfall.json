@@ -9,5 +9,6 @@
  "description": "A full, steady waterfall and soft splashing close by. No music.\nFull 8-hour version for sleep: https://youtu.be/iF17T6fH5cU\n\nValley & Tide - nature sounds from wild places, for deep sleep.\nSounds are original, created with AI tools and edited by Valley & Tide. Real filmed scene: Karl Solano on Pexels.\n\n#Shorts #waterfallsounds #naturesounds #sleepsounds",
  "footage": "waterfall",
  "crop_x": 0.7,
- "app_text": true
+ "app_text": true,
+ "note": "retry after loop fix"
 }

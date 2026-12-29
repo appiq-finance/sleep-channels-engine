@@ -49,7 +49,9 @@ def main():
     if not dry: yt = connect()
     if not dry: mine = yt.channels().list(part="id", mine=True).execute()["items"][0]["id"]
     if not dry: assert mine == chan_id, f"wrong channel: {mine}"
-    if not dry and (os.path.exists(f"{ROOT}/done/{name}.json") or already_uploaded(yt, chan_id, job["title"])):
+    if not dry and not os.path.exists(f"{ROOT}/done/{name}.json") and already_uploaded(yt, chan_id, job["title"]):
+        sys.exit("this channel already has a video with exactly this title - not uploaded, give it a new title")
+    if not dry and os.path.exists(f"{ROOT}/done/{name}.json"):
         print("already published - skipping (no duplicate upload)"); return
     status = {"selfDeclaredMadeForKids": False, "containsSyntheticMedia": True}
     when = datetime.datetime.fromisoformat(job["publish_at"].replace("Z", "+00:00"))
@@ -69,6 +71,10 @@ def main():
     assert 0 < len(sn["title"]) <= 100 and not any(c in sn["title"] for c in "<>"), "title not allowed"
     assert len(sn["description"].encode()) <= 5000 and not any(c in sn["description"] for c in "<>"), "description not allowed"
     assert sum(len(t) + (2 if " " in t else 0) for t in sn["tags"]) + len(sn["tags"]) <= 500, "tags too long"
+    # a title that an earlier upload already has (even a hidden one) makes the publisher skip the video: stop loudly instead (29 Dec)
+    import glob
+    clash = [f for f in glob.glob(f"{ROOT}/done/*.json") if os.path.basename(f) != name + ".json" and json.load(open(f)).get("title") == job["title"]]
+    assert not clash, f"title already used by {clash}"
     # the picture in the video must be a clean scene: title cards have wording that a vertical Short cuts off (16 Dec)
     footage = job.get("footage")   # real filmed scene (config/footage.json); used instead of a still picture
     if not footage:

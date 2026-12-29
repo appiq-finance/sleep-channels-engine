@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-28T22:07:23.265111Z",
+ "checked_at": "2026-12-29T10:57:36.444722Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -11,7 +11,7 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "1312",
+    "viewCount": "2252",
     "subscriberCount": "6",
     "hiddenSubscriberCount": false,
     "videoCount": "18"
@@ -265,7 +265,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "2",
+    "viewCount": "3",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -331,8 +331,8 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "706",
-    "likeCount": "17",
+    "viewCount": "1098",
+    "likeCount": "14",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -507,7 +507,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "0",
+    "viewCount": "1",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",

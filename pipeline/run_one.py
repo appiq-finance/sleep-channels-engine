@@ -87,7 +87,7 @@ def main():
     if footage:
         clip = f"{work}/{name}_footage.mp4"
         scenes = footage.split("+")          # "snow+fire" = both filmed scenes, dissolving slowly into each other
-        if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (45, 45, 4)), clip)
+        if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (120, 120, 8)), clip)
         else: sh(sys.executable, f"{ROOT}/tools/footage.py", footage, clip)   # stops here if unlicensed or the repeat is visible
         for sc in scenes: assert json.load(open(f"{ROOT}/config/footage.json"))[sc]["credit"] in job["description"], "film credit missing"
     elif not os.path.exists(img):

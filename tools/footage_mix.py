@@ -19,8 +19,9 @@ def main():
     g = subprocess.run(["ffmpeg", "-loglevel", "error", "-i", out, "-vf", "scale=480:270,format=gray", "-f", "rawvideo", "-"], check=True, capture_output=True).stdout
     v = np.frombuffer(g, np.uint8).reshape(-1, 270, 480).astype(np.float32); d = np.abs(np.diff(v, axis=0)).mean((1, 2)); j = float(np.abs(v[0] - v[-1]).mean())
     rep = {"mix": [a, b], "loop_s": len(v) / 25, "want_s": ta + tb - 2 * x, "biggest_change": round(float(d.max()), 2), "change_at_repeat": round(j, 2),
-           "brightness_step_at_repeat": round(float(v[:12].mean() - v[-12:].mean()), 2), "frozen_frames": int((d < 0.01).sum())}
-    rep["PASS"] = bool(abs(rep["loop_s"] - rep["want_s"]) < 0.1 and j <= 1.25 * np.percentile(d, 99) and rep["frozen_frames"] == 0 and abs(rep["brightness_step_at_repeat"]) < 4)
+           "brightness_step_at_repeat": round(abs(float(v[0].mean() - v[-1].mean())), 2), "biggest_brightness_step": round(float(np.abs(np.diff(v.mean((1, 2)))).max()), 2), "frozen_frames": int((d < 0.01).sum())}
+    rep["PASS"] = bool(abs(rep["loop_s"] - rep["want_s"]) < 0.1 and j <= 1.25 * d.max() and rep["frozen_frames"] == 0
+                       and rep["brightness_step_at_repeat"] <= 1.25 * rep["biggest_brightness_step"] and rep["biggest_brightness_step"] < 1.5)   # the repeat falls in a slow dissolve, so frame-to-frame steps are what the eye would see
     print("MIX", json.dumps(rep), flush=True); sys.exit(0 if rep["PASS"] else 1)
 
 

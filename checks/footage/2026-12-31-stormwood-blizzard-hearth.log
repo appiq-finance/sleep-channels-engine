@@ -1,18 +1,18 @@
 metadata ok
-+ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py snow fire 45 45 4 /tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4
-FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.88, "biggest_change": 7.34, "change_at_repeat": 5.81, "brightness_step_at_repeat": -0.1, "frozen_frames": 0, "Mbps": 4.14, "PASS": true}
++ /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py snow fire 120 120 8 /tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4
+FOOTAGE {"scene": "snow", "clip_id": "6435127", "loop_s": 18.8, "want_s": 18.8, "usual_change": 4.89, "biggest_change": 7.35, "change_at_repeat": 5.74, "brightness_step_at_repeat": -0.07, "frozen_frames": 0, "Mbps": 4.14, "PASS": true}
 FOOTAGE {"scene": "fire", "clip_id": "26583810", "loop_s": 54.4, "want_s": 54.4, "usual_change": 1.79, "biggest_change": 3.61, "change_at_repeat": 1.91, "brightness_step_at_repeat": 0.0, "frozen_frames": 0, "Mbps": 3.08, "PASS": true}
-MIX {"mix": ["snow", "fire"], "loop_s": 82.0, "want_s": 82.0, "biggest_change": 7.5, "change_at_repeat": 5.8, "brightness_step_at_repeat": 4.54, "frozen_frames": 0, "PASS": false}
+MIX {"mix": ["snow", "fire"], "loop_s": 224.0, "want_s": 224.0, "biggest_change": 7.47, "change_at_repeat": 6.82, "brightness_step_at_repeat": 0.91, "biggest_brightness_step": 2.68, "frozen_frames": 0, "PASS": false}
 Traceback (most recent call last):
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 188, in <module>
     main()
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 90, in main
-    if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (45, 45, 4)), clip)
-                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    if len(scenes) == 2: sh(sys.executable, f"{ROOT}/tools/footage_mix.py", *scenes, *((14, 16, 2) if short else (120, 120, 8)), clip)
+                         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/home/runner/work/sleep-channels-engine/sleep-channels-engine/pipeline/run_one.py", line 24, in sh
     print("+", " ".join(map(str, a)), flush=True); subprocess.run(list(map(str, a)), check=True)
                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
   File "/opt/hostedtoolcache/Python/3.11.18/x64/lib/python3.11/subprocess.py", line 571, in run
     raise CalledProcessError(retcode, process.args,
-subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py', 'snow', 'fire', '45', '45', '4', '/tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4']' returned non-zero exit status 1.
+subprocess.CalledProcessError: Command '['/opt/hostedtoolcache/Python/3.11.18/x64/bin/python', '/home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py', 'snow', 'fire', '120', '120', '8', '/tmp/work/2026-12-31-stormwood-blizzard-hearth_footage.mp4']' returned non-zero exit status 1.
 exit 1

@@ -1,8 +1,8 @@
 metadata ok
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/tools/footage_mix.py snow_woods fire 14 16 2 /tmp/work/2027-01-08-stormwood-short-snowed-in_footage.mp4
-FOOTAGE {"scene": "snow_woods", "clip_id": "7141985", "loop_s": 23.6, "want_s": 23.6, "usual_change": 0.92, "biggest_change": 3.62, "change_at_repeat": 2.76, "brightness_step_at_repeat": 0.47, "frozen_frames": 0, "Mbps": 4.1, "PASS": true}
+FOOTAGE {"scene": "snow_woods", "clip_id": "7141985", "loop_s": 23.6, "want_s": 23.6, "usual_change": 0.92, "biggest_change": 3.63, "change_at_repeat": 2.83, "brightness_step_at_repeat": 0.5, "frozen_frames": 0, "Mbps": 4.1, "PASS": true}
 FOOTAGE {"scene": "fire", "clip_id": "26583810", "loop_s": 54.4, "want_s": 54.4, "usual_change": 1.79, "biggest_change": 3.61, "change_at_repeat": 1.91, "brightness_step_at_repeat": 0.0, "frozen_frames": 0, "Mbps": 3.08, "PASS": true}
-MIX {"mix": ["snow_woods", "fire"], "loop_s": 26.0, "want_s": 26.0, "biggest_change": 3.5, "change_at_repeat": 3.48, "brightness_step_at_repeat": 1.49, "biggest_brightness_step": 1.94, "natural_flicker": 2.19, "frozen_frames": 0, "PASS": true}
+MIX {"mix": ["snow_woods", "fire"], "loop_s": 26.0, "want_s": 26.0, "biggest_change": 3.49, "change_at_repeat": 3.47, "brightness_step_at_repeat": 1.45, "biggest_brightness_step": 1.96, "natural_flicker": 2.19, "frozen_frames": 0, "PASS": true}
 + /opt/hostedtoolcache/Python/3.11.18/x64/bin/python /home/runner/work/sleep-channels-engine/sleep-channels-engine/engine/render_long.py snowed_in 360 20270107 /tmp/work/2027-01-08-stormwood-short-snowed-in_full.flac -17
 built 1/2
 built 2/2
@@ -31,5 +31,5 @@ done 360.0 s
 + ffmpeg -y -loglevel error -i /tmp/work/2027-01-08-stormwood-short-snowed-in_footage.mp4 -frames:v 1 -vf scale=1280:720:force_original_aspect_ratio=increase,crop=1280:720 -q:v 3 /tmp/work/2027-01-08-stormwood-short-snowed-in.jpg
 DRY RUN ok - nothing uploaded /tmp/work/2027-01-08-stormwood-short-snowed-in.mp4 17 MB
 exit 0
-h264,1080,1920,30/1,24.000000,5422298
+h264,1080,1920,30/1,24.000000,5426048
 aac,0/0,24.000000,270402

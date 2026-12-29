@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T14:47:30.985228Z",
+ "checked_at": "2026-12-29T21:14:42.126848Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -11,16 +11,16 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "2252",
+    "viewCount": "2412",
     "subscriberCount": "6",
     "hiddenSubscriberCount": false,
-    "videoCount": "18"
+    "videoCount": "19"
    },
    "uploads_seen": [
     {
      "id": "9zgC9IJFld8",
      "title": "Rain on a Tin Roof & Crackling Woodstove - Cabin Sleep Sounds #Shorts",
-     "privacy": "private"
+     "privacy": "public"
     },
     {
      "id": "VfKpMOYoy8A",
@@ -137,13 +137,13 @@
     "viewCount": "11",
     "subscriberCount": "0",
     "hiddenSubscriberCount": false,
-    "videoCount": "4"
+    "videoCount": "5"
    },
    "uploads_seen": [
     {
      "id": "zsjK2jyypA8",
      "title": "Waterfall Sounds for Sleep - Steady Falling Water, No Music #Shorts",
-     "privacy": "private"
+     "privacy": "public"
     },
     {
      "id": "7sDG0IYdwyc",
@@ -341,7 +341,7 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "1099",
+    "viewCount": "1101",
     "likeCount": "14",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -441,8 +441,7 @@
    "title": "Rain on a Tin Roof & Crackling Woodstove - Cabin Sleep Sounds #Shorts",
    "status": {
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2026-12-29T18:00:00Z",
+    "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true,
@@ -452,8 +451,8 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "0",
-    "likeCount": "0",
+    "viewCount": "128",
+    "likeCount": "1",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -540,7 +539,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "1",
+    "viewCount": "0",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -762,8 +761,7 @@
    "title": "Waterfall Sounds for Sleep - Steady Falling Water, No Music #Shorts",
    "status": {
     "uploadStatus": "processed",
-    "privacyStatus": "private",
-    "publishAt": "2026-12-29T18:00:00Z",
+    "privacyStatus": "public",
     "license": "youtube",
     "embeddable": true,
     "publicStatsViewable": true,
@@ -773,8 +771,8 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "0",
-    "likeCount": "0",
+    "viewCount": "184",
+    "likeCount": "4",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"

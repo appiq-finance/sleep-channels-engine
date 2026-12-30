@@ -1,5 +1,5 @@
 {
- "checked_at": "2026-12-29T21:14:42.126848Z",
+ "checked_at": "2026-12-30T14:29:25.960627Z",
  "channels": {
   "stormwood": {
    "id": "UCasC3K1be1EwfBzD7Sg1S6A",
@@ -11,12 +11,17 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "2412",
+    "viewCount": "2552",
     "subscriberCount": "6",
     "hiddenSubscriberCount": false,
     "videoCount": "19"
    },
    "uploads_seen": [
+    {
+     "id": "AqGnlnwg900",
+     "title": "Snowstorm at Night - Howling Wind & Blowing Snow Sleep Sounds #Shorts",
+     "privacy": "private"
+    },
     {
      "id": "9zgC9IJFld8",
      "title": "Rain on a Tin Roof & Crackling Woodstove - Cabin Sleep Sounds #Shorts",
@@ -134,7 +139,7 @@
     "isChannelMonetizationEnabled": false
    },
    "statistics": {
-    "viewCount": "11",
+    "viewCount": "217",
     "subscriberCount": "0",
     "hiddenSubscriberCount": false,
     "videoCount": "5"
@@ -341,8 +346,8 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "1101",
-    "likeCount": "14",
+    "viewCount": "1246",
+    "likeCount": "17",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -453,6 +458,29 @@
    "statistics": {
     "viewCount": "128",
     "likeCount": "1",
+    "dislikeCount": "0",
+    "favoriteCount": "0",
+    "commentCount": "0"
+   }
+  },
+  "AqGnlnwg900": {
+   "channel": "stormwood",
+   "title": "Snowstorm at Night - Howling Wind & Blowing Snow Sleep Sounds #Shorts",
+   "status": {
+    "uploadStatus": "processed",
+    "privacyStatus": "private",
+    "publishAt": "2026-12-30T18:00:00Z",
+    "license": "youtube",
+    "embeddable": true,
+    "publicStatsViewable": true,
+    "madeForKids": false,
+    "selfDeclaredMadeForKids": false
+   },
+   "processing": "succeeded",
+   "duration": "PT25S",
+   "statistics": {
+    "viewCount": "0",
+    "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
@@ -745,7 +773,7 @@
    "processing": "succeeded",
    "duration": "PT8H1S",
    "statistics": {
-    "viewCount": "2",
+    "viewCount": "3",
     "likeCount": "0",
     "dislikeCount": "0",
     "favoriteCount": "0",
@@ -771,8 +799,8 @@
    "processing": "succeeded",
    "duration": "PT25S",
    "statistics": {
-    "viewCount": "184",
-    "likeCount": "4",
+    "viewCount": "222",
+    "likeCount": "3",
     "dislikeCount": "0",
     "favoriteCount": "0",
     "commentCount": "0"
